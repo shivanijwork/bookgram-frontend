@@ -20,6 +20,9 @@ export async function apiRequest(path, options = {}) {
     const error = new Error(payload.message || "Request failed");
     error.status = response.status;
     error.errors = payload.errors || [];
+    if (response.status === 401 && typeof window !== "undefined") {
+      window.dispatchEvent(new Event("bookgram:unauthorized"));
+    }
     throw error;
   }
 
@@ -31,4 +34,23 @@ export const authApi = {
   login: (values) => apiRequest("/users/login", { method: "POST", body: JSON.stringify(values) }),
   logout: () => apiRequest("/users/logout", { method: "POST" }),
   me: () => apiRequest("/users/me"),
+};
+
+const queryString = (params = {}) => {
+  const query = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== "" && value !== undefined && value !== null) query.set(key, value);
+  });
+  const value = query.toString();
+  return value ? `?${value}` : "";
+};
+
+export const booksApi = {
+  list: (params) => apiRequest(`/books${queryString(params)}`),
+  summary: () => apiRequest("/books/summary"),
+  get: (id) => apiRequest(`/books/${id}`),
+  create: (values) => apiRequest("/books", { method: "POST", body: JSON.stringify(values) }),
+  update: (id, values) => apiRequest(`/books/${id}`, { method: "PATCH", body: JSON.stringify(values) }),
+  updateStatus: (id, status) => apiRequest(`/books/${id}/status`, { method: "PATCH", body: JSON.stringify({ status }) }),
+  remove: (id) => apiRequest(`/books/${id}`, { method: "DELETE" }),
 };

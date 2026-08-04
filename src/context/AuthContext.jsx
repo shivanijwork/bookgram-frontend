@@ -25,6 +25,12 @@ export function AuthProvider({ children }) {
     refreshUser();
   }, []);
 
+  useEffect(() => {
+    const clearExpiredSession = () => setUser(null);
+    window.addEventListener("bookgram:unauthorized", clearExpiredSession);
+    return () => window.removeEventListener("bookgram:unauthorized", clearExpiredSession);
+  }, []);
+
   const register = async (values) => {
     const response = await authApi.register(values);
     setUser(response.data.user);

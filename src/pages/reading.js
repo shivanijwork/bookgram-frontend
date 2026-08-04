@@ -1,5 +1,5 @@
-import PhasePlaceholder from "@/components/common/PhasePlaceholder";
+import CollectionView from "@/components/books/CollectionView";
 
 export default function ReadingPage() {
-  return <PhasePlaceholder eyebrow="In progress" title="Currently Reading" description="Books you are reading will appear here in Phase 3." />;
+  return <CollectionView fixedStatus="reading" eyebrow="In progress" title="Currently Reading" />;
 }

@@ -1,4 +1,4 @@
-import { FiBookOpen, FiHome, FiLogOut, FiMenu, FiPlus, FiUser, FiX } from "react-icons/fi";
+import { FiBookOpen, FiBookmark, FiHome, FiLogOut, FiMenu, FiPlus, FiUser, FiX } from "react-icons/fi";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
@@ -12,6 +12,8 @@ export default function Navbar() {
   const navLinks = user
     ? [
         { name: "My Library", href: "/library", icon: <FiBookOpen /> },
+        { name: "TBR", href: "/tbr", icon: <FiBookmark /> },
+        { name: "Reading", href: "/reading", icon: <FiBookOpen /> },
         { name: "Add Book", href: "/add-book", icon: <FiPlus /> },
       ]
     : [{ name: "Home", href: "/", icon: <FiHome /> }];

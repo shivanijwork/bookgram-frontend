@@ -1,5 +1,5 @@
-import PhasePlaceholder from "@/components/common/PhasePlaceholder";
+import CollectionView from "@/components/books/CollectionView";
 
 export default function TbrPage() {
-  return <PhasePlaceholder eyebrow="Reading plans" title="To Be Read" description="Your TBR shelf will arrive with the book collection module." />;
+  return <CollectionView fixedStatus="tbr" eyebrow="Reading plans" title="To Be Read" />;
 }
