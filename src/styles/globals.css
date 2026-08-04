@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/fonts/ClashDisplay-Extralight.woff2') format('woff2'),
+    url('/fonts/ClashDisplay-Extralight.woff') format('woff'),
+    url('/fonts/ClashDisplay-Extralight.ttf') format('truetype');
+  font-weight: 200;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/fonts/ClashDisplay-Light.woff2') format('woff2'),
+    url('/fonts/ClashDisplay-Light.woff') format('woff'),
+    url('/fonts/ClashDisplay-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/fonts/ClashDisplay-Regular.woff2') format('woff2'),
+    url('/fonts/ClashDisplay-Regular.woff') format('woff'),
+    url('/fonts/ClashDisplay-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/fonts/ClashDisplay-Medium.woff2') format('woff2'),
+    url('/fonts/ClashDisplay-Medium.woff') format('woff'),
+    url('/fonts/ClashDisplay-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/fonts/ClashDisplay-Semibold.woff2') format('woff2'),
+    url('/fonts/ClashDisplay-Semibold.woff') format('woff'),
+    url('/fonts/ClashDisplay-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/fonts/ClashDisplay-Bold.woff2') format('woff2'),
+    url('/fonts/ClashDisplay-Bold.woff') format('woff'),
+    url('/fonts/ClashDisplay-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/fonts/ClashDisplay-Variable.woff2') format('woff2'),
+    url('/fonts/ClashDisplay-Variable.woff') format('woff'),
+    url('/fonts/ClashDisplay-Variable.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+.font-clash {
+  font-family: 'ClashDisplay'!important;
+}
+
+.font-poppins {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.container {
+  padding-right: 20px;
+  padding-left: 20px;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --primary: #643843;
+  --secondary: #99627A;
+}
+
+
+@layer components {
+  .button {
+    @apply cursor-pointer text-white shadow-md hover:shadow-lg hover:scale-105 font-semibold uppercase tracking-normal px-[22px] py-[10px] rounded-md bg-[var(--primary)] transition-all duration-300 hover:bg-[#99627A];
+  }
+
+  .heading {
+    @apply text-[var(--foreground)] text-[40px] md:text-[45px] font-semibold uppercase tracking-wide ;
+  }
+
+  .button-3d {
+    @apply cursor-pointer text-[16px] text-white  font-medium uppercase tracking-wide px-[22px] py-[10px] rounded-xl transition-all duration-100 active:translate-y-[2px] active:shadow-none;
+
+    /* The specific green color from the image */
+    background-color: #42BE38;
+
+    /* The 3D Edge: 
+     4px vertical offset of a darker green creates the 'depth' 
+  */
+    box-shadow: 4px 4px 4px 4px black;
+  }
+
+  .button-3d:hover {
+    background-color: #45c445;
+    /* Slightly shift the shadow on hover if desired */
+    /* box-shadow: 0 4px 0 0 #267026; */
+  }
+  .border-3d{
+    box-shadow: 4px 4px 4px 4px #45c445;
+  }
+
+}
+
+.bg-dark {
+  background: var(--primary);
+}
+
+.text-dark {
+  color: var(--primary) !important;
+}
+
+.bg-light {
+  background: var(--secondary);
+}
+
+.border-light {
+  border-color: var(--secondary) !important;
+}
+
+.text-light {
+  color: var(--secondary) !important;
+}
+
+/* gradient button */
+.gradient-border-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 0;
+  transition: color 0.3s;
+
+}
+
+.gradient-border-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  padding: 2px;
+  background: linear-gradient(90deg, white, #99627A, #99627A);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+.gradient-border-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  /* background: linear-gradient(90deg, #4ade80, #16a34a, #bbf7d0); */
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -2;
+}
+.button-animation {
+    background: #fff;
+    background-image: linear-gradient(270deg, transparent, transparent 50%, #fff 0, #99627A);
+    background-position: 100% 0;
+    background-size: 200% 100%;
+    transition: all 0.4s ease-in;
+}
+.button-animation:hover {
+    background-position: 0% 0% !important;
+    /* transition: all 0.5s ease-out !important; */
+    
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'ClashDisplay';
+}
