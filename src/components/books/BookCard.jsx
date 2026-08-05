@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { FiMoreVertical } from "react-icons/fi";
 
@@ -20,10 +21,12 @@ export default function BookCard({ book, onDelete, onStatusChange }) {
   return (
     <article className="shelf-book" style={spineStyle}>
       <Link href={`/books/${book._id}`} className="book-spine" title={`${book.title} by ${book.author}`}>
-        <span className="book-spine__cap" />
-        <span className="book-spine__title">{book.title}</span>
-        <span className="book-spine__author">{book.author}</span>
-        <span className="book-spine__foot" />
+        {book.spineImage ? <Image className="book-spine__photo" src={book.spineImage} alt={`${book.title} spine`} fill sizes="50px" unoptimized /> : <>
+          <span className="book-spine__cap" />
+          <span className="book-spine__title">{book.title}</span>
+          <span className="book-spine__author">{book.author}</span>
+          <span className="book-spine__foot" />
+        </>}
       </Link>
       <button type="button" className="book-actions-trigger" onClick={() => setActionsOpen((open) => !open)} aria-expanded={actionsOpen} aria-label={`Actions for ${book.title}`}><FiMoreVertical /></button>
       {actionsOpen && (

@@ -43,8 +43,8 @@ export default function AuthForm({ mode, onSubmit }) {
   };
 
   const field = (name, label, type = "text", options = {}) => (
-    <label className="block" htmlFor={name}>
-      <span className="mb-1.5 block text-sm font-medium text-[#4a2c24]">{label}</span>
+    <label className="vintage-field" htmlFor={name}>
+      <span>{label}</span>
       <input
         id={name}
         name={name}
@@ -53,56 +53,55 @@ export default function AuthForm({ mode, onSubmit }) {
         autoComplete={options.autoComplete}
         inputMode={options.inputMode}
         onChange={(event) => setFields((current) => ({ ...current, [name]: event.target.value }))}
-        className="w-full rounded-lg border border-[#d7c0a5] bg-[#fffdf8] px-4 py-3 outline-none transition focus:border-[#99627A] focus:ring-2 focus:ring-[#99627A]/20"
         aria-invalid={Boolean(errors[name])}
         aria-describedby={errors[name] ? `${name}-error` : undefined}
       />
-      {errors[name] && <span id={`${name}-error`} className="mt-1 block text-sm text-red-700">{errors[name]}</span>}
+      {errors[name] && <small id={`${name}-error`}>{errors[name]}</small>}
     </label>
   );
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl border border-[#d7c0a5] bg-[#fffaf1] p-7 shadow-xl sm:p-9">
-      <div className="mb-7 text-center">
-        <p className="font-poppins text-xs uppercase tracking-[0.25em] text-[#99627A]">Your personal library</p>
-        <h1 className="mt-2 text-4xl font-semibold text-[#4a2c24]">{isSignup ? "Create your account" : "Welcome back"}</h1>
-        <p className="mt-2 font-poppins text-sm text-[#76584d]">{isSignup ? "Begin building a library that feels like yours." : "Step back into your collection."}</p>
+    <div className="auth-cabinet">
+      <div className="auth-cabinet__crest">✦</div>
+      <div className="auth-heading">
+        <p>{isSignup ? "A home for your inner nerd" : "The nerd nook remembers you"}</p>
+        <h1>{isSignup ? "Receive a Library Card" : "Welcome Back"}</h1>
+        <span>{isSignup ? "Give the nerd in you a room of its own." : "Your inner nerd left a lamp on. Come back in."}</span>
       </div>
 
-      <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+      <form className="auth-form" onSubmit={handleSubmit} noValidate>
         {isSignup && field("name", "Name", "text", { autoComplete: "name" })}
         {field("email", "Email", "email", { autoComplete: "email" })}
         {isSignup && field("phone", "Phone (optional)", "tel", { autoComplete: "tel", inputMode: "numeric" })}
-        <label className="block" htmlFor="password">
-          <span className="mb-1.5 block text-sm font-medium text-[#4a2c24]">Password</span>
-          <div className="relative">
+        <label className="vintage-field" htmlFor="password">
+          <span>Password</span>
+          <div className="password-wrap">
             <input
               id="password"
               type={showPassword ? "text" : "password"}
               value={fields.password}
               autoComplete={isSignup ? "new-password" : "current-password"}
               onChange={(event) => setFields((current) => ({ ...current, password: event.target.value }))}
-              className="w-full rounded-lg border border-[#d7c0a5] bg-[#fffdf8] px-4 py-3 pr-12 outline-none transition focus:border-[#99627A] focus:ring-2 focus:ring-[#99627A]/20"
               aria-invalid={Boolean(errors.password)}
             />
-            <button type="button" onClick={() => setShowPassword((value) => !value)} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#76584d]" aria-label={showPassword ? "Hide password" : "Show password"}>
+            <button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Hide password" : "Show password"}>
               {showPassword ? <FiEyeOff /> : <FiEye />}
             </button>
           </div>
-          {errors.password && <span className="mt-1 block text-sm text-red-700">{errors.password}</span>}
+          {errors.password && <small>{errors.password}</small>}
         </label>
         {isSignup && field("confirmPassword", "Confirm password", showPassword ? "text" : "password", { autoComplete: "new-password" })}
 
-        {formError && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">{formError}</div>}
-        <button className="button w-full disabled:cursor-not-allowed disabled:opacity-60" disabled={submitting} type="submit">
-          {submitting ? "Please wait..." : isSignup ? "Create account" : "Log in"}
+        {formError && <div className="vintage-form-error" role="alert">{formError}</div>}
+        <button className="vintage-primary" disabled={submitting} type="submit">
+          {submitting ? "Please wait..." : isSignup ? "Join the nerd nook" : "Enter the nerd nook"}
         </button>
       </form>
 
-      <p className="mt-6 text-center font-poppins text-sm text-[#76584d]">
-        {isSignup ? "Already have an account?" : "New to Bookgram?"}{" "}
-        <Link className="font-semibold text-[#643843] underline-offset-4 hover:underline" href={isSignup ? "/login" : "/signup"}>
-          {isSignup ? "Log in" : "Sign up"}
+      <p className="auth-switch">
+        {isSignup ? "Already part of the nerd nook?" : "A book nerd without a library?"}{" "}
+        <Link href={isSignup ? "/login" : "/signup"}>
+          {isSignup ? "Come back in" : "Build my nerd nook"}
         </Link>
       </p>
     </div>

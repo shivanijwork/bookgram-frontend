@@ -1,12 +1,13 @@
-import { useState } from "react";
-import BookCover from "./BookCover";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { FiImage, FiUpload } from "react-icons/fi";
 
-const emptyBook = { title: "", author: "", genre: "", tags: "", status: "tbr", coverUrl: "", rating: "", notes: "" };
+const emptyBook = { title: "", author: "", genre: "", tags: "", status: "tbr", coverUrl: "", spineImage: "", rating: "", notes: "" };
 
 const toFormValues = (book) => book ? {
   title: book.title || "", author: book.author || "", genre: book.genre || "",
   tags: (book.tags || []).join(", "), status: book.status || "tbr",
-  coverUrl: book.coverUrl || "", rating: book.rating || "", notes: book.notes || "",
+  coverUrl: book.coverUrl || "", spineImage: book.spineImage || "", rating: book.rating || "", notes: book.notes || "",
 } : emptyBook;
 
 export default function BookForm({ book, onSubmit, submitLabel = "Save book" }) {
@@ -14,12 +15,14 @@ export default function BookForm({ book, onSubmit, submitLabel = "Save book" }) 
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const fileRef = useRef(null);
 
   const validate = () => {
     const next = {};
     if (!fields.title.trim()) next.title = "Title is required";
     if (!fields.author.trim()) next.author = "Author is required";
     if (!fields.genre.trim()) next.genre = "Genre is required";
+    if (!fields.spineImage) next.spineImage = "Please upload a photo of the book's spine";
     if (fields.coverUrl) {
       try {
         const url = new URL(fields.coverUrl);
@@ -31,6 +34,25 @@ export default function BookForm({ book, onSubmit, submitLabel = "Save book" }) 
     return Object.keys(next).length === 0;
   };
 
+  const selectSpine = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setErrors((current) => ({ ...current, spineImage: "Choose a JPG, PNG, or WebP image" }));
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setErrors((current) => ({ ...current, spineImage: "The spine image must be smaller than 2 MB" }));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      setFields((current) => ({ ...current, spineImage: String(reader.result) }));
+      setErrors((current) => ({ ...current, spineImage: "" }));
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     setFormError("");
@@ -38,45 +60,49 @@ export default function BookForm({ book, onSubmit, submitLabel = "Save book" }) 
     setSubmitting(true);
     try {
       await onSubmit({
-        title: fields.title,
-        author: fields.author,
-        genre: fields.genre,
+        title: fields.title, author: fields.author, genre: fields.genre,
         tags: fields.tags.split(",").map((tag) => tag.trim()).filter(Boolean),
-        status: fields.status,
-        coverUrl: fields.coverUrl,
-        rating: fields.rating ? Number(fields.rating) : null,
-        notes: fields.notes,
+        status: fields.status, coverUrl: fields.coverUrl, spineImage: fields.spineImage,
+        rating: fields.rating ? Number(fields.rating) : null, notes: fields.notes,
       });
     } catch (error) {
       setErrors(Object.fromEntries((error.errors || []).map((item) => [item.field, item.message])));
       setFormError(error.message);
-    } finally {
-      setSubmitting(false);
-    }
+    } finally { setSubmitting(false); }
   };
 
   const input = (name, label, options = {}) => (
-    <label className={options.full ? "block md:col-span-2" : "block"} htmlFor={name}>
-      <span className="mb-1.5 block text-sm font-medium text-[#4a2c24]">{label}</span>
-      <input id={name} name={name} type={options.type || "text"} value={fields[name]} maxLength={options.maxLength} onChange={(event) => setFields((current) => ({ ...current, [name]: event.target.value }))} className="w-full rounded-lg border border-[#d7c0a5] bg-white px-4 py-3 outline-none focus:border-[#99627A] focus:ring-2 focus:ring-[#99627A]/20" aria-invalid={Boolean(errors[name])} />
-      {errors[name] && <span className="mt-1 block text-sm text-red-700">{errors[name]}</span>}
+    <label className={options.full ? "vintage-field vintage-field--full" : "vintage-field"} htmlFor={name}>
+      <span>{label}</span>
+      <input id={name} name={name} type={options.type || "text"} value={fields[name]} maxLength={options.maxLength} onChange={(event) => setFields((current) => ({ ...current, [name]: event.target.value }))} aria-invalid={Boolean(errors[name])} />
+      {errors[name] && <small>{errors[name]}</small>}
     </label>
   );
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-8 lg:grid-cols-[220px_1fr]" noValidate>
-      <div><BookCover url={fields.coverUrl} title={fields.title || "Your book"} /><p className="mt-3 text-center font-poppins text-xs text-[#76584d]">Cover preview</p></div>
-      <div className="grid gap-5 rounded-2xl border border-[#d7c0a5] bg-[#fffaf1] p-6 shadow-sm md:grid-cols-2">
+    <form onSubmit={handleSubmit} className="book-form" noValidate>
+      <div className="spine-upload-panel">
+        <p className="vintage-kicker">A proper spine for your nerd shelf</p>
+        <button type="button" className="spine-upload" onClick={() => fileRef.current?.click()}>
+          {fields.spineImage ? <Image src={fields.spineImage} alt="Uploaded book spine preview" width={400} height={900} unoptimized /> : <span><FiImage /><strong>Book spine photo</strong><em>Photograph the narrow side of your book</em></span>}
+        </button>
+        <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={selectSpine} hidden />
+        <button type="button" className="vintage-secondary" onClick={() => fileRef.current?.click()}><FiUpload /> {fields.spineImage ? "Choose another photo" : "Upload spine photo"}</button>
+        <p className="spine-help">Required · JPG, PNG or WebP · Up to 2 MB</p>
+        {errors.spineImage && <small className="vintage-error">{errors.spineImage}</small>}
+      </div>
+
+      <div className="vintage-form-card">
         {input("title", "Title", { maxLength: 200 })}
         {input("author", "Author", { maxLength: 160 })}
         {input("genre", "Primary genre", { maxLength: 80 })}
-        {input("tags", "Tags (comma separated)")}
-        <label className="block" htmlFor="status"><span className="mb-1.5 block text-sm font-medium text-[#4a2c24]">Reading status</span><select id="status" value={fields.status} onChange={(event) => setFields((current) => ({ ...current, status: event.target.value }))} className="w-full rounded-lg border border-[#d7c0a5] bg-white px-4 py-3"><option value="tbr">To Be Read</option><option value="reading">Currently Reading</option><option value="read">Read</option></select></label>
-        <label className="block" htmlFor="rating"><span className="mb-1.5 block text-sm font-medium text-[#4a2c24]">Rating (optional)</span><select id="rating" value={fields.rating} onChange={(event) => setFields((current) => ({ ...current, rating: event.target.value }))} className="w-full rounded-lg border border-[#d7c0a5] bg-white px-4 py-3"><option value="">Not rated</option>{[1,2,3,4,5].map((rating) => <option key={rating} value={rating}>{rating} star{rating > 1 ? "s" : ""}</option>)}</select>{errors.rating && <span className="mt-1 block text-sm text-red-700">{errors.rating}</span>}</label>
-        {input("coverUrl", "Cover image URL (optional)", { full: true, type: "url", maxLength: 2048 })}
-        <label className="block md:col-span-2" htmlFor="notes"><span className="mb-1.5 block text-sm font-medium text-[#4a2c24]">Personal notes (optional)</span><textarea id="notes" value={fields.notes} maxLength={5000} rows={6} onChange={(event) => setFields((current) => ({ ...current, notes: event.target.value }))} className="w-full resize-y rounded-lg border border-[#d7c0a5] bg-white px-4 py-3 outline-none focus:border-[#99627A] focus:ring-2 focus:ring-[#99627A]/20" /><span className="mt-1 block text-right font-poppins text-xs text-[#76584d]">{fields.notes.length}/5000</span></label>
-        {formError && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 md:col-span-2" role="alert">{formError}</div>}
-        <div className="md:col-span-2"><button type="submit" disabled={submitting} className="button min-w-40 disabled:cursor-not-allowed disabled:opacity-60">{submitting ? "Saving…" : submitLabel}</button></div>
+        {input("tags", "Tags, separated by commas")}
+        <label className="vintage-field" htmlFor="status"><span>Reading status</span><select id="status" value={fields.status} onChange={(event) => setFields((current) => ({ ...current, status: event.target.value }))}><option value="tbr">To Be Read</option><option value="reading">Currently Reading</option><option value="read">Read</option></select></label>
+        <label className="vintage-field" htmlFor="rating"><span>Rating (optional)</span><select id="rating" value={fields.rating} onChange={(event) => setFields((current) => ({ ...current, rating: event.target.value }))}><option value="">Not rated</option>{[1,2,3,4,5].map((rating) => <option key={rating} value={rating}>{rating} star{rating > 1 ? "s" : ""}</option>)}</select>{errors.rating && <small>{errors.rating}</small>}</label>
+        {input("coverUrl", "Front cover URL (optional, for details page)", { full: true, type: "url", maxLength: 2048 })}
+        <label className="vintage-field vintage-field--full" htmlFor="notes"><span>Nerd notes, theories, and favorite bits</span><textarea id="notes" value={fields.notes} maxLength={5000} rows={6} onChange={(event) => setFields((current) => ({ ...current, notes: event.target.value }))} /><em>{fields.notes.length}/5000</em></label>
+        {formError && <div className="vintage-form-error" role="alert">{formError}</div>}
+        <div className="vintage-submit-wrap"><button type="submit" disabled={submitting} className="vintage-primary">{submitting ? "Placing on shelf..." : submitLabel}</button></div>
       </div>
     </form>
   );

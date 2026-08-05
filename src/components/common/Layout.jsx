@@ -7,9 +7,9 @@ export default function Layout({ children }) {
   const isShelfPage = ["/library", "/tbr", "/reading"].includes(router.pathname);
 
   return (
-    <div className={isShelfPage ? "bookshelf-app" : "min-h-screen flex flex-col bg-[#f7f0e6]"}>
+    <div className={isShelfPage ? "bookshelf-app" : "vintage-app"}>
       <Navbar />
-      <main className={isShelfPage ? "bookshelf-main" : "flex-grow px-4 py-6 sm:px-6"}>{children}</main>
+      <main className={isShelfPage ? "bookshelf-main" : "vintage-main"}>{children}</main>
       {!isShelfPage && <Footer />}
     </div>
   );

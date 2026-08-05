@@ -24,5 +24,5 @@ export default function LoginPage() {
     await router.push(requested);
   };
 
-  return <section className="flex min-h-[70vh] items-center py-10"><AuthForm mode="login" onSubmit={handleLogin} /></section>;
+  return <section className="dreamy-auth-page"><div className="dreamy-lamp" /><AuthForm mode="login" onSubmit={handleLogin} /></section>;
 }

@@ -16,5 +16,5 @@ export default function SignupPage() {
     await router.push("/library");
   };
 
-  return <section className="flex min-h-[70vh] items-center py-10"><AuthForm mode="signup" onSubmit={handleSignup} /></section>;
+  return <section className="dreamy-auth-page"><div className="dreamy-lamp" /><AuthForm mode="signup" onSubmit={handleSignup} /></section>;
 }

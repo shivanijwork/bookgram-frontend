@@ -21,5 +21,5 @@ export default function EditBookPage() {
     await router.push(`/books/${response.data.book._id}`);
   };
 
-  return <ProtectedRoute><section className="mx-auto max-w-5xl py-8"><p className="font-poppins text-sm uppercase tracking-[0.2em] text-[#99627A]">Update your collection</p><h1 className="mb-8 mt-1 text-5xl font-semibold text-[#4a2c24]">Edit Book</h1>{error && <div className="rounded-xl bg-red-50 p-6 text-center text-red-800">{error}</div>}{!error && !book && <p className="py-20 text-center">Loading book…</p>}{book && <BookForm book={book} onSubmit={updateBook} submitLabel="Save changes" />}</section></ProtectedRoute>;
+  return <ProtectedRoute><section className="book-editor-page"><div className="vintage-page-heading"><p>Every nerd keeps a careful catalogue</p><h1>Edit Book</h1><span>Restore the details of this treasured volume.</span></div>{error && <div className="vintage-form-error">{error}</div>}{!error && !book && <p className="vintage-loading">Opening the nerd catalogue...</p>}{book && <BookForm book={book} onSubmit={updateBook} submitLabel="Save changes" />}</section></ProtectedRoute>;
 }
