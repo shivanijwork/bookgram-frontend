@@ -18,7 +18,11 @@ export default function BookDetailsPage() {
 
   useEffect(() => {
     if (!router.isReady || !isAuthenticated) return;
-    booksApi.get(router.query.id).then((response) => setBook(response.data.book)).catch((requestError) => setError(requestError.message)).finally(() => setLoading(false));
+
+    booksApi.get(router.query.id)
+      .then((response) => setBook(response.data.book))
+      .catch((requestError) => setError(requestError.message))
+      .finally(() => setLoading(false));
   }, [isAuthenticated, router.isReady, router.query.id]);
 
   const remove = async () => {
@@ -27,5 +31,65 @@ export default function BookDetailsPage() {
     await router.push("/library");
   };
 
-  return <ProtectedRoute><section className="book-detail-page">{loading && <p className="vintage-loading">Finding this volume for your inner nerd...</p>}{error && <div className="vintage-form-error">{error}</div>}{book && <div className="book-detail-card"><div className="book-detail-image"><BookCover url={book.coverUrl} title={book.title} />{book.spineImage && <Image src={book.spineImage} alt={`${book.title} spine`} width={80} height={500} unoptimized />}</div><div className="book-detail-copy"><p>{labels[book.status]} · Nerd-approved</p><h1>{book.title}</h1><h2>by {book.author}</h2><div className="book-detail-tags"><span>{book.genre}</span>{(book.tags || []).map((tag) => <i key={tag}>#{tag}</i>)}</div>{book.rating && <div className="book-detail-rating">{"★".repeat(book.rating)} <small>{book.rating}/5</small></div>}{book.notes && <blockquote><h3>Nerd notes & theories</h3><p>{book.notes}</p></blockquote>}<small>Catalogued {new Date(book.createdAt).toLocaleDateString()}</small><div className="book-detail-actions"><Link href={`/books/${book._id}/edit`} className="vintage-primary">Edit volume</Link><button type="button" onClick={remove} className="vintage-danger">Remove</button></div></div></div>}</section></ProtectedRoute>;
+  return (
+    <ProtectedRoute>
+      <section className="book-detail-page">
+        {loading && (
+          <p className="vintage-loading">Finding this volume for your inner nerd...</p>
+        )}
+        {error && <div className="vintage-form-error">{error}</div>}
+
+        {book && (
+          <div className="book-detail-card">
+            <div className="book-detail-image">
+              <BookCover url={book.coverUrl} title={book.title} />
+              {book.spineImage && (
+                <Image
+                  src={book.spineImage}
+                  alt={`${book.title} spine`}
+                  width={80}
+                  height={500}
+                  unoptimized
+                />
+              )}
+            </div>
+
+            <div className="book-detail-copy">
+              <p>{labels[book.status]} · Nerd-approved</p>
+              <h1>{book.title}</h1>
+              <h2>by {book.author}</h2>
+
+              <div className="book-detail-tags">
+                <span>{book.genre}</span>
+                {(book.tags || []).map((tag) => <i key={tag}>#{tag}</i>)}
+              </div>
+
+              {book.rating && (
+                <div className="book-detail-rating">
+                  {"★".repeat(book.rating)} <small>{book.rating}/5</small>
+                </div>
+              )}
+
+              {book.notes && (
+                <blockquote>
+                  <h3>Nerd notes & theories</h3>
+                  <p>{book.notes}</p>
+                </blockquote>
+              )}
+
+              <small>Catalogued {new Date(book.createdAt).toLocaleDateString()}</small>
+              <div className="book-detail-actions">
+                <Link href={`/books/${book._id}/edit`} className="vintage-primary">
+                  Edit volume
+                </Link>
+                <button type="button" onClick={remove} className="vintage-danger">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+    </ProtectedRoute>
+  );
 }
