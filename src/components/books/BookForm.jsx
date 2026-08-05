@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { FiImage, FiUpload } from "react-icons/fi";
+import ImageCropper from "./ImageCropper";
 
 const emptyBook = { title: "", author: "", genre: "", tags: "", status: "tbr", coverUrl: "", spineImage: "", rating: "", notes: "" };
 
@@ -15,6 +16,7 @@ export default function BookForm({ book, onSubmit, submitLabel = "Save book" }) 
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [cropSource, setCropSource] = useState("");
   const fileRef = useRef(null);
 
   const validate = () => {
@@ -47,10 +49,16 @@ export default function BookForm({ book, onSubmit, submitLabel = "Save book" }) 
     }
     const reader = new FileReader();
     reader.onload = () => {
-      setFields((current) => ({ ...current, spineImage: String(reader.result) }));
-      setErrors((current) => ({ ...current, spineImage: "" }));
+      setCropSource(String(reader.result));
     };
     reader.readAsDataURL(file);
+    event.target.value = "";
+  };
+
+  const useCrop = (spineImage) => {
+    setFields((current) => ({ ...current, spineImage }));
+    setErrors((current) => ({ ...current, spineImage: "" }));
+    setCropSource("");
   };
 
   const handleSubmit = async (event) => {
@@ -91,6 +99,8 @@ export default function BookForm({ book, onSubmit, submitLabel = "Save book" }) 
         <p className="spine-help">Required · JPG, PNG or WebP · Up to 2 MB</p>
         {errors.spineImage && <small className="vintage-error">{errors.spineImage}</small>}
       </div>
+
+      {cropSource && <ImageCropper src={cropSource} onCancel={() => setCropSource("")} onCrop={useCrop} />}
 
       <div className="vintage-form-card">
         {input("title", "Title", { maxLength: 200 })}
