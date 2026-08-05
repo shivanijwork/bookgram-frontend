@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { authApi } from "@/lib/api";
+import { authApi, getAuthToken, setAuthToken } from "@/lib/api";
 
 const AuthContext = createContext(null);
 
@@ -8,6 +8,12 @@ export function AuthProvider({ children }) {
   const [isLoading, setIsLoading] = useState(true);
 
   const refreshUser = async () => {
+    if (!getAuthToken()) {
+      setUser(null);
+      setIsLoading(false);
+      return null;
+    }
+
     try {
       const response = await authApi.me();
       setUser(response.data.user);
@@ -33,22 +39,21 @@ export function AuthProvider({ children }) {
 
   const register = async (values) => {
     const response = await authApi.register(values);
+    setAuthToken(response.data.token);
     setUser(response.data.user);
     return response.data.user;
   };
 
   const login = async (values) => {
     const response = await authApi.login(values);
+    setAuthToken(response.data.token);
     setUser(response.data.user);
     return response.data.user;
   };
 
-  const logout = async () => {
-    try {
-      await authApi.logout();
-    } finally {
-      setUser(null);
-    }
+  const logout = () => {
+    setAuthToken(null);
+    setUser(null);
   };
 
   const value = useMemo(() => ({

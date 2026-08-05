@@ -1,13 +1,23 @@
-const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
-const apiBaseUrl = configuredApiUrl.replace(/\/+$/, "");
-const API_URL = apiBaseUrl.endsWith("/api") ? apiBaseUrl : `${apiBaseUrl}/api`;
+const API_URL = "/api";
+const TOKEN_KEY = "bookgram_token";
+
+export const getAuthToken = () => (
+  typeof window === "undefined" ? null : window.localStorage.getItem(TOKEN_KEY)
+);
+
+export const setAuthToken = (token) => {
+  if (typeof window === "undefined") return;
+  if (token) window.localStorage.setItem(TOKEN_KEY, token);
+  else window.localStorage.removeItem(TOKEN_KEY);
+};
 
 export async function apiRequest(path, options = {}) {
+  const token = getAuthToken();
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
-    credentials: "include",
     headers: {
       "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
   });
@@ -23,6 +33,7 @@ export async function apiRequest(path, options = {}) {
     error.status = response.status;
     error.errors = payload.errors || [];
     if (response.status === 401 && typeof window !== "undefined") {
+      setAuthToken(null);
       window.dispatchEvent(new Event("bookgram:unauthorized"));
     }
     throw error;
@@ -34,7 +45,6 @@ export async function apiRequest(path, options = {}) {
 export const authApi = {
   register: (values) => apiRequest("/users/register", { method: "POST", body: JSON.stringify(values) }),
   login: (values) => apiRequest("/users/login", { method: "POST", body: JSON.stringify(values) }),
-  logout: () => apiRequest("/users/logout", { method: "POST" }),
   me: () => apiRequest("/users/me"),
 };
 

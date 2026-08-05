@@ -1,7 +1,21 @@
 /** @type {import('next').NextConfig} */
+const configuredBackendUrl = process.env.BACKEND_URL
+  || process.env.NEXT_PUBLIC_API_URL
+  || "http://localhost:5000";
+const backendUrl = configuredBackendUrl
+  .replace(/\/+$/, "")
+  .replace(/\/api$/, "");
+
 const nextConfig = {
-  /* config options here */
   reactStrictMode: true,
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${backendUrl}/api/:path*`,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
