@@ -1,109 +1,63 @@
 import { useState } from "react";
 import Link from "next/link";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-
-const initialFields = { name: "", email: "", phone: "", password: "", confirmPassword: "" };
+import { Logo } from "@/components/common/AppShell";
 
 export default function AuthForm({ mode, onSubmit }) {
   const isSignup = mode === "signup";
-  const [fields, setFields] = useState(initialFields);
+  const [fields, setFields] = useState({ name: "", email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
+  const [show, setShow] = useState(false);
 
   const validate = () => {
     const next = {};
-    if (isSignup && !fields.name.trim()) next.name = "Name is required";
-    if (!/^\S+@\S+\.\S+$/.test(fields.email)) next.email = "Enter a valid email address";
-    if (isSignup && fields.phone && !/^\d{10}$/.test(fields.phone)) next.phone = "Use exactly 10 digits";
-    if (fields.password.length < 8) next.password = "Password must be at least 8 characters";
-    if (isSignup && fields.password !== fields.confirmPassword) next.confirmPassword = "Passwords do not match";
+    if (isSignup && !fields.name.trim()) next.name = "What should we call you?";
+    if (!/^\S+@\S+\.\S+$/.test(fields.email)) next.email = "Enter a valid email";
+    if (fields.password.length < 8) next.password = "At least 8 characters";
     setErrors(next);
-    return Object.keys(next).length === 0;
+    return !Object.keys(next).length;
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+  const submit = async (e) => {
+    e.preventDefault();
     setFormError("");
     if (!validate()) return;
     setSubmitting(true);
     try {
-      const payload = isSignup
-        ? { name: fields.name, email: fields.email, phone: fields.phone || undefined, password: fields.password }
-        : { email: fields.email, password: fields.password };
-      await onSubmit(payload);
+      await onSubmit(isSignup ? fields : { email: fields.email, password: fields.password });
     } catch (error) {
-      const fieldErrors = Object.fromEntries((error.errors || []).map((item) => [item.field, item.message]));
-      setErrors(fieldErrors);
+      setErrors(Object.fromEntries((error.errors || []).map((i) => [i.field, i.message])));
       setFormError(error.message);
     } finally {
       setSubmitting(false);
     }
   };
 
-  const field = (name, label, type = "text", options = {}) => (
-    <label className="vintage-field" htmlFor={name}>
-      <span>{label}</span>
-      <input
-        id={name}
-        name={name}
-        type={type}
-        value={fields[name]}
-        autoComplete={options.autoComplete}
-        inputMode={options.inputMode}
-        onChange={(event) => setFields((current) => ({ ...current, [name]: event.target.value }))}
-        aria-invalid={Boolean(errors[name])}
-        aria-describedby={errors[name] ? `${name}-error` : undefined}
-      />
-      {errors[name] && <small id={`${name}-error`}>{errors[name]}</small>}
-    </label>
-  );
+  const set = (k) => (e) => setFields((f) => ({ ...f, [k]: e.target.value }));
 
   return (
-    <div className="auth-cabinet">
-      <div className="auth-cabinet__crest">✦</div>
-      <div className="auth-heading">
-        <p>{isSignup ? "A home for your inner nerd" : "The nerd nook remembers you"}</p>
-        <h1>{isSignup ? "Receive a Library Card" : "Welcome Back"}</h1>
-        <span>{isSignup ? "Give the nerd in you a room of its own." : "Your inner nerd left a lamp on. Come back in."}</span>
-      </div>
-
-      <form className="auth-form" onSubmit={handleSubmit} noValidate>
-        {isSignup && field("name", "Name", "text", { autoComplete: "name" })}
-        {field("email", "Email", "email", { autoComplete: "email" })}
-        {isSignup && field("phone", "Phone (optional)", "tel", { autoComplete: "tel", inputMode: "numeric" })}
-        <label className="vintage-field" htmlFor="password">
-          <span>Password</span>
-          <div className="password-wrap">
-            <input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              value={fields.password}
-              autoComplete={isSignup ? "new-password" : "current-password"}
-              onChange={(event) => setFields((current) => ({ ...current, password: event.target.value }))}
-              aria-invalid={Boolean(errors.password)}
-            />
-            <button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Hide password" : "Show password"}>
-              {showPassword ? <FiEyeOff /> : <FiEye />}
-            </button>
+    <section className="auth">
+      <form className="auth-card" onSubmit={submit} noValidate>
+        <Logo />
+        <h1>{isSignup ? <>Start your <em className="serif" style={{ color: "var(--peach)" }}>shelf</em></> : "Welcome back"}</h1>
+        <p className="muted">{isSignup ? "Track every book, keep a reading streak, and finally have a bookshelf that fits in your pocket." : "Your books missed you."}</p>
+        {isSignup && (
+          <label className="field">Name<input value={fields.name} onChange={set("name")} autoComplete="name" />{errors.name && <small>{errors.name}</small>}</label>
+        )}
+        <label className="field">Email<input type="email" value={fields.email} onChange={set("email")} autoComplete="email" />{errors.email && <small>{errors.email}</small>}</label>
+        <label className="field">Password
+          <div className="pw">
+            <input type={show ? "text" : "password"} value={fields.password} onChange={set("password")} autoComplete={isSignup ? "new-password" : "current-password"} style={{ width: "100%" }} />
+            <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"}>{show ? <FiEyeOff /> : <FiEye />}</button>
           </div>
           {errors.password && <small>{errors.password}</small>}
         </label>
-        {isSignup && field("confirmPassword", "Confirm password", showPassword ? "text" : "password", { autoComplete: "new-password" })}
-
-        {formError && <div className="vintage-form-error" role="alert">{formError}</div>}
-        <button className="vintage-primary" disabled={submitting} type="submit">
-          {submitting ? "Please wait..." : isSignup ? "Join the nerd nook" : "Enter the nerd nook"}
-        </button>
+        {formError && <div className="error-box" role="alert">{formError}</div>}
+        <button className="btn btn-dark" disabled={submitting} type="submit">{submitting ? "One sec…" : isSignup ? "Create my shelf" : "Log in"}</button>
+        <p className="switch">{isSignup ? "Already have a shelf? " : "New here? "}<Link href={isSignup ? "/login" : "/signup"}>{isSignup ? "Log in" : "Create an account"}</Link></p>
       </form>
-
-      <p className="auth-switch">
-        {isSignup ? "Already part of the nerd nook?" : "A book nerd without a library?"}{" "}
-        <Link href={isSignup ? "/login" : "/signup"}>
-          {isSignup ? "Come back in" : "Build my nerd nook"}
-        </Link>
-      </p>
-    </div>
+    </section>
   );
 }

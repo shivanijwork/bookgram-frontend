@@ -1,16 +1,11 @@
 import { useRouter } from "next/router";
-import Footer from "./Footer";
-import Navbar from "./Navbar";
+import AppShell from "./AppShell";
+
+// The signed-in pages get the app shell; the landing page, login/signup and public shelves stand alone.
+const BARE = ["/", "/login", "/signup", "/u/[username]", "/404"];
 
 export default function Layout({ children }) {
-  const router = useRouter();
-  const isShelfPage = ["/library", "/tbr", "/reading"].includes(router.pathname);
-
-  return (
-    <div className={isShelfPage ? "bookshelf-app" : "vintage-app"}>
-      <Navbar />
-      <main className={isShelfPage ? "bookshelf-main" : "vintage-main"}>{children}</main>
-      {!isShelfPage && <Footer />}
-    </div>
-  );
+  const { pathname } = useRouter();
+  if (BARE.includes(pathname)) return children;
+  return <AppShell>{children}</AppShell>;
 }

@@ -8,13 +8,13 @@ export default function SignupPage() {
   const { register, isAuthenticated, isLoading } = useAuth();
 
   useEffect(() => {
-    if (!isLoading && isAuthenticated) router.replace("/library");
+    if (!isLoading && isAuthenticated) router.replace("/shelf");
   }, [isAuthenticated, isLoading, router]);
 
   const handleSignup = async (values) => {
     await register(values);
-    await router.push("/library");
+    await router.push("/shelf");
   };
 
-  return <section className="dreamy-auth-page"><div className="dreamy-lamp" /><AuthForm mode="signup" onSubmit={handleSignup} /></section>;
+  return <AuthForm mode="signup" onSubmit={handleSignup} />;
 }

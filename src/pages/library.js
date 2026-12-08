@@ -1,5 +1,7 @@
-import CollectionView from "@/components/books/CollectionView";
+export async function getServerSideProps() {
+  return { redirect: { destination: "/shelf", permanent: true } };
+}
 
-export default function LibraryPage() {
-  return <CollectionView />;
+export default function Redirect() {
+  return null;
 }

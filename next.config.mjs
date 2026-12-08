@@ -10,6 +10,8 @@ const nextConfig = {
   reactStrictMode: true,
   async rewrites() {
     return [
+      // pretty public profile links: /@shivani
+      { source: "/@:username", destination: "/u/:username" },
       {
         source: "/api/:path*",
         destination: `${backendUrl}/api/:path*`,

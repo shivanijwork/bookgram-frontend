@@ -11,7 +11,7 @@ export default function LoginPage() {
     if (!isLoading && isAuthenticated) {
       const requested = typeof router.query.redirect === "string" && router.query.redirect.startsWith("/") && !router.query.redirect.startsWith("//")
         ? router.query.redirect
-        : "/library";
+        : "/shelf";
       router.replace(requested);
     }
   }, [isAuthenticated, isLoading, router]);
@@ -20,9 +20,9 @@ export default function LoginPage() {
     await login(values);
     const requested = typeof router.query.redirect === "string" && router.query.redirect.startsWith("/") && !router.query.redirect.startsWith("//")
       ? router.query.redirect
-      : "/library";
+      : "/shelf";
     await router.push(requested);
   };
 
-  return <section className="dreamy-auth-page"><div className="dreamy-lamp" /><AuthForm mode="login" onSubmit={handleLogin} /></section>;
+  return <AuthForm mode="login" onSubmit={handleLogin} />;
 }

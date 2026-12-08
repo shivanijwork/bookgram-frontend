@@ -61,8 +61,32 @@ export const booksApi = {
   list: (params) => apiRequest(`/books${queryString(params)}`),
   summary: () => apiRequest("/books/summary"),
   get: (id) => apiRequest(`/books/${id}`),
-  create: (values) => apiRequest("/books", { method: "POST", body: JSON.stringify(values) }),
+  add: (result, status) => apiRequest("/books", { method: "POST", body: JSON.stringify({ result, status }) }),
+  addManual: (values) => apiRequest("/books", { method: "POST", body: JSON.stringify(values) }),
   update: (id, values) => apiRequest(`/books/${id}`, { method: "PATCH", body: JSON.stringify(values) }),
-  updateStatus: (id, status) => apiRequest(`/books/${id}/status`, { method: "PATCH", body: JSON.stringify({ status }) }),
   remove: (id) => apiRequest(`/books/${id}`, { method: "DELETE" }),
+  addQuote: (id, text, page) => apiRequest(`/books/${id}/quotes`, { method: "POST", body: JSON.stringify({ text, page }) }),
+  removeQuote: (id, quoteId) => apiRequest(`/books/${id}/quotes/${quoteId}`, { method: "DELETE" }),
+  import: (titles, status) => apiRequest("/books/import", { method: "POST", body: JSON.stringify({ titles, status }) }),
+};
+
+export const searchApi = {
+  search: (q, signal) => apiRequest(`/search${queryString({ q })}`, { signal }),
+};
+
+// the reader's own date, so streaks roll over at their midnight
+export const localDay = (d = new Date()) => {
+  const z = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+};
+
+export const journeyApi = {
+  streak: () => apiRequest(`/me/streak${queryString({ today: localDay() })}`),
+  stats: (year) => apiRequest(`/me/stats${queryString({ year })}`),
+  log: (values) => apiRequest("/me/logs", { method: "POST", body: JSON.stringify({ today: localDay(), day: localDay(), ...values }) }),
+};
+
+export const profileApi = {
+  update: (values) => apiRequest("/users/me", { method: "PATCH", body: JSON.stringify(values) }),
+  public: (username) => apiRequest(`/u/${encodeURIComponent(username)}`),
 };

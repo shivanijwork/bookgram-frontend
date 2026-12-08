@@ -1,5 +1,7 @@
-import CollectionView from "@/components/books/CollectionView";
+export async function getServerSideProps() {
+  return { redirect: { destination: "/shelf", permanent: true } };
+}
 
-export default function ReadingPage() {
-  return <CollectionView fixedStatus="reading" eyebrow="The nerd is currently busy" title="Currently Reading" />;
+export default function Redirect() {
+  return null;
 }
