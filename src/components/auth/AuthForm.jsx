@@ -2,6 +2,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import { Logo } from "@/components/common/AppShell";
+import Quote from "@/components/common/Quote";
 
 export default function AuthForm({ mode, onSubmit }) {
   const isSignup = mode === "signup";
@@ -56,6 +57,7 @@ export default function AuthForm({ mode, onSubmit }) {
         </label>
         {formError && <div className="error-box" role="alert">{formError}</div>}
         <button className="btn btn-dark" disabled={submitting} type="submit">{submitting ? "One sec…" : isSignup ? "Create my shelf" : "Log in"}</button>
+        <Quote offset={isSignup ? 6 : 7} className="auth-quote" />
         <p className="switch">{isSignup ? "Already have a shelf? " : "New here? "}<Link href={isSignup ? "/login" : "/signup"}>{isSignup ? "Log in" : "Create an account"}</Link></p>
       </form>
     </section>

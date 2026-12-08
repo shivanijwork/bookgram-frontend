@@ -8,6 +8,7 @@ import { Logo } from "@/components/common/AppShell";
 import BookStack from "@/components/books/BookStack";
 import Cover from "@/components/books/Cover";
 import { showcaseApi } from "@/lib/api";
+import Quote from "@/components/common/Quote";
 
 // demo books for the landing page (drawn the same way the app draws real ones)
 const DEMO = [
@@ -115,6 +116,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* quote band */}
+      <section className="quote-band">
+        <Quote offset={1} className="big-quote" />
+      </section>
+
       {/* 4. shelf preview */}
       <section className="home-split">
         <div>
@@ -193,6 +199,7 @@ export default function Home() {
 
       <footer className="home-footer">
         <Logo />
+        <Quote offset={5} className="footer-quote" />
         <p className="muted">Covers and details from Google Books, Apple Books and Open Library.</p>
       </footer>
     </div>

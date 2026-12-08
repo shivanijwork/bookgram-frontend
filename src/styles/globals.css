@@ -397,3 +397,39 @@ p { margin: 0; }
 
 /* hero stack: give the titles room on smaller screens */
 @media (max-width: 1200px) { .home-hero__art .stack-book span { display: none; } .home-hero__art .stack-book { justify-content: center; } }
+
+/* ---------- bookcase wall (shelf page) ---------- */
+.bookcase { position: relative; background: #2b2a2f; border-radius: 22px; padding: 14px 14px 6px; box-shadow: var(--shadow); overflow: hidden; }
+.bookcase-row { position: relative; overflow: hidden; display: flex; align-items: flex-end; gap: 2px; height: clamp(120px, 15vw, 170px); padding: 0 4px;
+  border-bottom: 9px solid #e9e4d8; margin-bottom: 10px; box-shadow: 0 6px 0 -2px rgba(0,0,0,.35); }
+.bookcase-row:nth-child(odd) { background: linear-gradient(#3a393f, #2f2e33); }
+.ghost { position: relative; flex: 0 0 auto; display: block; background: #ece7dc; border-radius: 2px 2px 0 0;
+  box-shadow: inset -2px 0 0 rgba(0,0,0,.12), inset 1px 0 0 rgba(255,255,255,.6); }
+.ghost:nth-child(5n) { background: #dcd5c6; } .ghost:nth-child(7n) { background: #f6f2e9; }
+.ghost b { position: absolute; left: 22%; right: 22%; height: 12%; background: #2f2e33; border-radius: 1px; }
+.ghost em { position: absolute; left: 30%; right: 30%; bottom: 14%; aspect-ratio: 1; border-radius: 50%; background: #2f2e33; }
+.ghost.tilt, .real-spine.tilt { transform: rotate(-6deg); transform-origin: bottom left; margin-left: 8px; }
+.real-spine { position: relative; flex: 0 0 auto; border: 0; padding: 6px 0; border-radius: 2px 2px 0 0; display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; font-family: var(--serif); font-size: 12px; overflow: hidden; cursor: pointer;
+  box-shadow: inset 3px 0 5px rgba(255,255,255,.18), inset -3px 0 6px rgba(0,0,0,.25); transition: transform .2s; }
+.real-spine span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 100%; }
+.real-spine:hover { transform: translateY(-10px); }
+.real-spine.tilt:hover { transform: rotate(-6deg) translateY(-10px); }
+.bookcase-plate { flex: 0 0 auto; align-self: stretch; display: flex; align-items: center; justify-content: center; padding: 0 10px; margin: 0 6px;
+  background: #2b2a2f; color: #f4efe4; font-family: var(--serif); font-style: italic; font-size: clamp(19px, 3vw, 38px); white-space: nowrap; overflow: hidden; }
+.bookcase-row:nth-child(odd) .bookcase-plate { background: transparent; }
+.bookcase-credit { position: absolute; right: 22px; bottom: 18px; background: #c8323a; color: #fff; font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 3px; }
+.shelf-quote { font-family: var(--serif); font-style: italic; font-size: clamp(17px, 2vw, 21px); color: var(--muted); margin: -8px 0 24px; max-width: 640px; }
+.shelf-quote small { display: block; font-family: var(--sans); font-style: normal; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-top: 6px; }
+
+/* quotes around the site */
+blockquote { margin: 0; }
+.quote-band { padding: clamp(70px, 10vw, 130px) clamp(20px, 6vw, 80px); background: #2b2a2f; text-align: center; }
+.big-quote { max-width: 980px; margin: 0 auto; color: #f4efe4; font-family: var(--serif); font-style: italic; font-size: clamp(30px, 5vw, 62px); line-height: 1.12; letter-spacing: -.01em; }
+.big-quote small { display: inline-block; margin-top: 26px; font-family: var(--sans); font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  background: #c8323a; color: #fff; padding: 7px 12px; border-radius: 3px; }
+.footer-quote { flex: 1 1 320px; font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--ink); }
+.footer-quote small { margin-left: 8px; font-family: var(--sans); font-style: normal; font-size: 12px; color: var(--muted); }
+.auth-quote { border-top: 1px solid var(--line); padding-top: 14px; font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--muted); text-align: center; }
+.auth-quote small { display: block; font-family: var(--sans); font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }

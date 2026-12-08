@@ -4,6 +4,7 @@ import { PiFireFill } from "react-icons/pi";
 import Cover from "@/components/books/Cover";
 import Week from "@/components/journey/Week";
 import Heatmap from "@/components/journey/Heatmap";
+import Quote from "@/components/common/Quote";
 import { useToast } from "@/components/common/Toast";
 import { useAuth } from "@/context/AuthContext";
 import { booksApi, journeyApi } from "@/lib/api";
@@ -53,6 +54,7 @@ function Journey() {
   return (
     <>
       <div className="shelf-head"><div><p className="muted" style={{ marginBottom: 8 }}>Your reading journey</p><h1>Keep the <em>streak</em> going</h1></div></div>
+      <Quote offset={8} />
 
       <div className="cards" style={{ marginTop: 0 }}>
         <div className="card flame-card">

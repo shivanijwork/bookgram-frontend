@@ -7,6 +7,7 @@ import { useAuth } from "@/context/AuthContext";
 import { booksApi, profileApi } from "@/lib/api";
 import { REMIND_KEY } from "@/components/common/ReminderBanner";
 import { ThemeToggle } from "@/components/common/AppShell";
+import Quote from "@/components/common/Quote";
 
 // Goodreads export: pull "Title Author" out of each row of the CSV
 function titlesFromGoodreadsCsv(text) {
@@ -91,6 +92,7 @@ function Settings() {
   return (
     <>
       <div className="shelf-head"><div><p className="muted" style={{ marginBottom: 8 }}>{user?.email}</p><h1>Your <em>profile</em></h1></div></div>
+      <Quote offset={9} />
       <div className="cards" style={{ marginTop: 0 }}>
         <form className="card" onSubmit={save} style={{ display: "grid", gap: 12 }}>
           <h3>About you</h3>

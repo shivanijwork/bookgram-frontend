@@ -8,6 +8,8 @@ import BookStack from "@/components/books/BookStack";
 import BookPeek from "@/components/books/BookPeek";
 import ShelfRow from "@/components/books/ShelfRow";
 import Week from "@/components/journey/Week";
+import Bookcase from "@/components/books/Bookcase";
+import { useQuote } from "@/lib/quotes";
 import { profileApi } from "@/lib/api";
 
 // Someone's shelf, open to anyone (only when they've made it public).
@@ -15,7 +17,8 @@ export default function PublicShelf() {
   const router = useRouter();
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
-  const [view, setView] = useState("stack");
+  const [view, setView] = useState("bookcase");
+  const quote = useQuote(2);
   const [peek, setPeek] = useState(null);
 
   useEffect(() => {
@@ -43,13 +46,14 @@ export default function PublicShelf() {
             <span className="chip chip-flame"><PiFireFill /> {streak.current} day streak</span>
             <span className="chip">{readThisYear}{user.readingGoal ? ` / ${user.readingGoal}` : ""} books this year</span>
             <div className="toggle">
+              <button type="button" className={view === "bookcase" ? "on" : ""} onClick={() => setView("bookcase")}>Bookcase</button>
               <button type="button" className={view === "stack" ? "on" : ""} onClick={() => setView("stack")}>Stack</button>
               <button type="button" className={view === "shelves" ? "on" : ""} onClick={() => setView("shelves")}>Shelves</button>
             </div>
           </div>
         </div>
         <div className="card" style={{ marginBottom: 26, maxWidth: 520 }}><p style={{ fontWeight: 600 }}>This week</p><Week week={streak.week} /></div>
-        {view === "stack" ? <BookStack books={books} onOpen={setPeek} /> : (
+        {view === "bookcase" ? <Bookcase books={books} quote={quote} onOpen={setPeek} /> : view === "stack" ? <BookStack books={books} onOpen={setPeek} /> : (
           <>
             <ShelfRow title="Currently reading" books={by("reading")} showProgress onOpen={setPeek} emptyText="Nothing right now." />
             <ShelfRow title="Finished" books={by("read")} onOpen={setPeek} emptyText="—" />

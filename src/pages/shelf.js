@@ -7,6 +7,9 @@ import ShelfRow from "@/components/books/ShelfRow";
 import BookStack from "@/components/books/BookStack";
 import SearchSheet from "@/components/books/SearchSheet";
 import BookPeek from "@/components/books/BookPeek";
+import Bookcase from "@/components/books/Bookcase";
+import { useQuote } from "@/lib/quotes";
+import Quote from "@/components/common/Quote";
 import { useToast } from "@/components/common/Toast";
 import { useAuth } from "@/context/AuthContext";
 import { booksApi, journeyApi } from "@/lib/api";
@@ -20,7 +23,8 @@ function Shelf() {
   const { user } = useAuth();
   const [books, setBooks] = useState(null);
   const [streak, setStreak] = useState(null);
-  const [view, setView] = useState("shelves");
+  const [view, setView] = useState("bookcase");
+  const quote = useQuote();
   const [adding, setAdding] = useState(false);
   const [peek, setPeek] = useState(null);
   const [freshId, setFreshId] = useState(null);
@@ -73,6 +77,7 @@ function Shelf() {
           {streak && <span className="chip chip-flame"><PiFireFill /> {streak.current} day{streak.current === 1 ? "" : "s"}</span>}
           <span className="chip">{books?.length ?? "…"} books</span>
           <div className="toggle" role="tablist">
+            <button type="button" className={view === "bookcase" ? "on" : ""} onClick={() => setView("bookcase")}>Bookcase</button>
             <button type="button" className={view === "shelves" ? "on" : ""} onClick={() => setView("shelves")}>Shelves</button>
             <button type="button" className={view === "genres" ? "on" : ""} onClick={() => setView("genres")}>Genres</button>
             <button type="button" className={view === "stack" ? "on" : ""} onClick={() => setView("stack")}>Stack</button>
@@ -84,8 +89,11 @@ function Shelf() {
         <div className="card" style={{ textAlign: "center", padding: "48px 22px" }}>
           <h2 style={{ fontSize: 30 }}>An empty shelf, for now.</h2>
           <p className="muted" style={{ margin: "10px 0 22px" }}>Search the first book you love. The cover comes with it.</p>
+          <Quote offset={0} style={{ margin: "0 auto 24px" }} />
           <button className="btn btn-dark" type="button" onClick={() => setAdding(true)}><FiPlus /> Add your first book</button>
         </div>
+      ) : view === "bookcase" ? (
+        <Bookcase books={books} quote={quote} onOpen={open} />
       ) : view === "stack" ? (
         <BookStack books={books} onOpen={open} />
       ) : view === "genres" ? (
@@ -94,6 +102,7 @@ function Shelf() {
         ))
       ) : (
         <>
+          <Quote offset={3} />
           <ShelfRow title="Currently reading" books={groups.reading} showProgress onOpen={open} freshId={freshId} emptyText="Nothing open right now. Pick one from Want to read." />
           <ShelfRow title="Want to read" books={groups.tbr} onOpen={open} freshId={freshId} emptyText="Your TBR is empty (impressive)." />
           <ShelfRow title="Finished" books={groups.read} onOpen={open} freshId={freshId} emptyText="Finished books land here." />
