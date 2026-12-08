@@ -78,13 +78,7 @@ export default function Home() {
         <div className="home-hero__art">
           <div className="ribbon" />
           <p className="label">On my<br />shelf now</p>
-          {/* real covers fanned out, with the drawn spines stacked beneath */}
-          <div className="cover-fan">
-            {top.slice(0, 5).map((b, i) => (
-              <Cover key={b._id} book={b} className={`fan-${i}`} />
-            ))}
-          </div>
-          <BookStack books={top.slice(5).concat(top.slice(0, 2)).map((b, i) => ({ ...b, _id: `stack-${i}` }))} compact />
+          <BookStack books={top} />
         </div>
       </section>
 
