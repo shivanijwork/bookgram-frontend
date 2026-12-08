@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
 import { FiPlus } from "react-icons/fi";
+import { PiFireFill } from "react-icons/pi";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import ShelfRow from "@/components/books/ShelfRow";
 import BookStack from "@/components/books/BookStack";
@@ -40,7 +41,7 @@ function Shelf() {
 
   const open = (book) => router.push(`/books/${book._id}`);
   const onAdded = (book, created) => {
-    toast(created ? `“${book.title}” is on your shelf ✨` : "Already on your shelf");
+    toast(created ? `“${book.title}” is on your shelf` : "Already on your shelf");
     if (created) setBooks((list) => [book, ...(list || [])]);
   };
 
@@ -49,11 +50,11 @@ function Shelf() {
     <>
       <div className="shelf-head">
         <div>
-          <p className="muted" style={{ marginBottom: 8 }}>Hi {first} 👋</p>
+          <p className="muted" style={{ marginBottom: 8 }}>Hi {first}</p>
           <h1>Your <em>shelf</em></h1>
         </div>
         <div className="shelf-tools">
-          {streak && <span className="chip chip-flame">🔥 {streak.current} day{streak.current === 1 ? "" : "s"}</span>}
+          {streak && <span className="chip chip-flame"><PiFireFill /> {streak.current} day{streak.current === 1 ? "" : "s"}</span>}
           <span className="chip">{books?.length ?? "…"} books</span>
           <div className="toggle" role="tablist">
             <button type="button" className={view === "shelves" ? "on" : ""} onClick={() => setView("shelves")}>Shelves</button>
@@ -75,7 +76,7 @@ function Shelf() {
           <ShelfRow title="Currently reading" books={groups.reading} showProgress onOpen={open} emptyText="Nothing open right now. Pick one from Want to read." />
           <ShelfRow title="Want to read" books={groups.tbr} onOpen={open} emptyText="Your TBR is empty (impressive)." />
           <ShelfRow title="Finished" books={groups.read} onOpen={open} emptyText="Finished books land here." />
-          {groups.fav.length > 0 && <ShelfRow title="Favourites ♡" books={groups.fav} onOpen={open} />}
+          {groups.fav.length > 0 && <ShelfRow title="Favourites" books={groups.fav} onOpen={open} />}
         </>
       )}
 

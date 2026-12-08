@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import { PiFireFill } from "react-icons/pi";
 import Cover from "@/components/books/Cover";
 import Week from "@/components/journey/Week";
 import Heatmap from "@/components/journey/Heatmap";
@@ -36,7 +37,7 @@ function Journey() {
       const r = await journeyApi.log({ bookId: log.bookId || undefined, pages });
       setStreak(r.data.streak);
       setLog((l) => ({ ...l, pages: "" }));
-      toast(`Nice! 🔥 ${r.data.streak.current}-day streak`);
+      toast(`Logged. ${r.data.streak.current}-day streak`);
       setStats((await journeyApi.stats(year)).data);
     } catch (err) { toast(err.message); }
     return undefined;
@@ -53,9 +54,9 @@ function Journey() {
 
       <div className="cards" style={{ marginTop: 0 }}>
         <div className="card flame-card">
-          <div className="flame-num"><span style={{ fontSize: ".5em", verticalAlign: "middle" }}>🔥</span>{streak.current}<small>day streak</small></div>
+          <div className="flame-num"><PiFireFill style={{ fontSize: ".55em", color: "var(--flame)", verticalAlign: "middle", marginRight: 4 }} />{streak.current}<small>day streak</small></div>
           <div>
-            <p style={{ fontWeight: 600 }}>{streak.readToday ? "You read today. Streak safe ✨" : streak.current ? `Read a little today to keep your ${streak.current}-day streak` : "Read a few pages today to start a streak"}</p>
+            <p style={{ fontWeight: 600 }}>{streak.readToday ? "You read today. Streak safe." : streak.current ? `Read a little today to keep your ${streak.current}-day streak` : "Read a few pages today to start a streak"}</p>
             <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>Longest: {streak.longest} days · {streak.totalDays} reading days in total</p>
             <Week week={streak.week} />
           </div>
@@ -77,7 +78,7 @@ function Journey() {
           <div style={{ display: "flex", gap: 6, marginTop: 10 }}>
             {[10, 20, 50].map((n) => <button key={n} type="button" className="btn btn-ghost btn-sm" onClick={() => setLog((l) => ({ ...l, pages: String(n) }))}>+{n}</button>)}
           </div>
-          <button className="btn btn-dark" type="submit" style={{ width: "100%", marginTop: 14 }}>Log it 🔥</button>
+          <button className="btn btn-dark" type="submit" style={{ width: "100%", marginTop: 14 }}><PiFireFill /> Log it</button>
         </form>
       </div>
 

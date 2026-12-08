@@ -45,7 +45,7 @@ function Settings() {
     try {
       await profileApi.update({ ...form, readingGoal: Number(form.readingGoal) || 0, username: form.username || undefined });
       await refreshUser();
-      toast("Saved ✨");
+      toast("Saved");
     } catch (err) {
       setErrors(Object.fromEntries((err.errors || []).map((i) => [i.field, i.message])));
       toast(err.message);
@@ -109,7 +109,7 @@ function Settings() {
           <button className="btn btn-dark" type="button" disabled={importing} onClick={runImport}>{importing ? "Finding your books… (this takes a moment)" : "Import"}</button>
           {importResult && (
             <div className="stat" style={{ fontSize: 14, lineHeight: 1.5 }}>
-              ✅ Added {importResult.added.length}{importResult.skipped.length ? ` · ${importResult.skipped.length} were already on your shelf` : ""}
+              Added {importResult.added.length}{importResult.skipped.length ? ` · ${importResult.skipped.length} were already on your shelf` : ""}
               {importResult.missing.length > 0 && <><br />Couldn&apos;t find: {importResult.missing.join(", ")}</>}
               <br /><Link href="/shelf" style={{ textDecoration: "underline" }}>See your shelf →</Link>
             </div>

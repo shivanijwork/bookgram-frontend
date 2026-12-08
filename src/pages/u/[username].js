@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { PiFireFill } from "react-icons/pi";
 import { Logo } from "@/components/common/AppShell";
 import BookStack from "@/components/books/BookStack";
 import ShelfRow from "@/components/books/ShelfRow";
@@ -37,7 +38,7 @@ export default function PublicShelf() {
             {user.bio && <p className="muted" style={{ marginTop: 10 }}>{user.bio}</p>}
           </div>
           <div className="shelf-tools">
-            <span className="chip chip-flame">🔥 {streak.current} day streak</span>
+            <span className="chip chip-flame"><PiFireFill /> {streak.current} day streak</span>
             <span className="chip">{readThisYear}{user.readingGoal ? ` / ${user.readingGoal}` : ""} books this year</span>
             <div className="toggle">
               <button type="button" className={view === "stack" ? "on" : ""} onClick={() => setView("stack")}>Stack</button>

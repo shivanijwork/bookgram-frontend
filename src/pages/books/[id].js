@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { FiArrowLeft, FiHeart, FiTrash2 } from "react-icons/fi";
+import { FiArrowLeft, FiHeart, FiStar, FiTrash2, FiX } from "react-icons/fi";
+import { PiFireFill } from "react-icons/pi";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import Cover from "@/components/books/Cover";
 import { useToast } from "@/components/common/Toast";
@@ -47,7 +48,7 @@ function BookPage() {
     try {
       const r = await journeyApi.log({ bookId: book._id, currentPage: Number(page) });
       setBook(r.data.book);
-      toast(`Logged! 🔥 ${r.data.streak.current}-day streak`);
+      toast(`Logged. ${r.data.streak.current}-day streak`);
     } catch (err) { toast(err.message); }
   };
 
@@ -87,10 +88,10 @@ function BookPage() {
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 18, alignItems: "center" }}>
             <div className="seg">
               {STATUS.map(([id, label]) => (
-                <button key={id} type="button" className={book.status === id ? "on" : ""} onClick={() => save({ status: id }, id === "read" ? "Finished! 🎉" : "Moved")}>{label}</button>
+                <button key={id} type="button" className={book.status === id ? "on" : ""} onClick={() => save({ status: id }, id === "read" ? "Finished. Well read." : "Moved")}>{label}</button>
               ))}
             </div>
-            <button type="button" className="icon-btn" onClick={() => save({ favourite: !book.favourite }, book.favourite ? "Removed from favourites" : "Added to favourites ♡")}
+            <button type="button" className="icon-btn" onClick={() => save({ favourite: !book.favourite }, book.favourite ? "Removed from favourites" : "Added to favourites")}
               aria-label="Favourite" style={{ background: book.favourite ? "var(--peach)" : "rgba(255,255,255,.6)", color: book.favourite ? "#fff" : "inherit" }}><FiHeart /></button>
           </div>
         </div>
@@ -109,7 +110,7 @@ function BookPage() {
             <label className="field">Which page are you on now?
               <input type="number" min="0" max={book.pageCount || undefined} value={page} onChange={(e) => setPage(e.target.value)} inputMode="numeric" />
             </label>
-            <button className="btn btn-dark" style={{ marginTop: 12, width: "100%" }} type="submit">Log reading 🔥</button>
+            <button className="btn btn-dark" style={{ marginTop: 12, width: "100%" }} type="submit"><PiFireFill /> Log reading</button>
           </form>
         )}
 
@@ -117,7 +118,7 @@ function BookPage() {
           <h3>Your rating</h3>
           <div className="stars">
             {[1, 2, 3, 4, 5].map((n) => (
-              <button key={n} type="button" className={book.rating >= n ? "on" : ""} onClick={() => save({ rating: book.rating === n ? null : n })} aria-label={`${n} stars`}>★</button>
+              <button key={n} type="button" className={book.rating >= n ? "on" : ""} onClick={() => save({ rating: book.rating === n ? null : n })} aria-label={`${n} stars`}><FiStar fill={book.rating >= n ? "currentColor" : "none"} /></button>
             ))}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 10, marginTop: 16 }}>
@@ -130,7 +131,7 @@ function BookPage() {
           <h3>Favourite lines</h3>
           {book.quotes?.map((q) => (
             <div key={q._id} className="quote">{q.text}{q.page ? <small>page {q.page}</small> : null}
-              <button type="button" onClick={async () => setBook((await booksApi.removeQuote(book._id, q._id)).data.book)} aria-label="Remove quote">✕</button>
+              <button type="button" onClick={async () => setBook((await booksApi.removeQuote(book._id, q._id)).data.book)} aria-label="Remove quote"><FiX /></button>
             </div>
           ))}
           <form onSubmit={addQuote} style={{ display: "grid", gap: 8 }}>
