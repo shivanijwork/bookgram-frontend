@@ -394,3 +394,6 @@ p { margin: 0; }
 .cover-fan .cover:hover { transform: translateX(var(--x)) rotate(var(--r)) translateY(-14px); transition: transform .25s; }
 @keyframes fan-in { from { transform: translateX(-50%) translateY(60px) rotate(0); opacity: 0; } }
 .home-hero__art { padding-top: 120px; }
+
+/* hero stack: give the titles room on smaller screens */
+@media (max-width: 1200px) { .home-hero__art .stack-book span { display: none; } .home-hero__art .stack-book { justify-content: center; } }
