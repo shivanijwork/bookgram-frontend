@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import { PiFireFill } from "react-icons/pi";
 import { Logo } from "@/components/common/AppShell";
 import BookStack from "@/components/books/BookStack";
+import BookPeek from "@/components/books/BookPeek";
 import ShelfRow from "@/components/books/ShelfRow";
 import Week from "@/components/journey/Week";
 import { profileApi } from "@/lib/api";
@@ -15,6 +16,7 @@ export default function PublicShelf() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [view, setView] = useState("stack");
+  const [peek, setPeek] = useState(null);
 
   useEffect(() => {
     if (!router.query.username) return;
@@ -47,14 +49,15 @@ export default function PublicShelf() {
           </div>
         </div>
         <div className="card" style={{ marginBottom: 26, maxWidth: 520 }}><p style={{ fontWeight: 600 }}>This week</p><Week week={streak.week} /></div>
-        {view === "stack" ? <BookStack books={books} /> : (
+        {view === "stack" ? <BookStack books={books} onOpen={setPeek} /> : (
           <>
-            <ShelfRow title="Currently reading" books={by("reading")} showProgress onOpen={() => {}} emptyText="Nothing right now." />
-            <ShelfRow title="Finished" books={by("read")} onOpen={() => {}} emptyText="—" />
-            <ShelfRow title="Want to read" books={by("tbr")} onOpen={() => {}} emptyText="—" />
+            <ShelfRow title="Currently reading" books={by("reading")} showProgress onOpen={setPeek} emptyText="Nothing right now." />
+            <ShelfRow title="Finished" books={by("read")} onOpen={setPeek} emptyText="—" />
+            <ShelfRow title="Want to read" books={by("tbr")} onOpen={setPeek} emptyText="—" />
           </>
         )}
       </main>
+      {peek && <BookPeek book={peek} onClose={() => setPeek(null)} />}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { FiArrowRight, FiSearch, FiLink, FiBookOpen } from "react-icons/fi";
@@ -7,6 +7,7 @@ import { useAuth } from "@/context/AuthContext";
 import { Logo } from "@/components/common/AppShell";
 import BookStack from "@/components/books/BookStack";
 import Cover from "@/components/books/Cover";
+import { showcaseApi } from "@/lib/api";
 
 // demo books for the landing page (drawn the same way the app draws real ones)
 const DEMO = [
@@ -37,7 +38,17 @@ const HEAT = Array.from({ length: 26 * 7 }, (_, i) => {
 export default function Home() {
   const router = useRouter();
   const { isAuthenticated, isLoading } = useAuth();
+  // real covers for well-known books; the drawn demo books show until they arrive (or if the request fails)
+  const [real, setReal] = useState(null);
   useEffect(() => { if (!isLoading && isAuthenticated) router.replace("/shelf"); }, [isAuthenticated, isLoading, router]);
+  useEffect(() => {
+    let alive = true;
+    showcaseApi.get().then((r) => { if (alive && r.data.books.length >= 6) setReal(r.data.books); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  const top = real ? real.slice(0, 7) : DEMO;
+  const rest = real ? real.slice(7) : MORE;
+  const all = [...top, ...rest];
 
   return (
     <div className="home">
@@ -66,14 +77,14 @@ export default function Home() {
         <div className="home-hero__art">
           <div className="ribbon" />
           <p className="label">On my<br />shelf now</p>
-          <BookStack books={DEMO} />
+          <BookStack books={top} />
         </div>
       </section>
 
       {/* 2. moving strip of covers */}
       <section className="cover-strip" aria-hidden="true">
         <div className="cover-strip__track">
-          {[...DEMO, ...MORE, ...DEMO, ...MORE].map((b, i) => <Cover key={i} book={b} />)}
+          {[...all, ...all].map((b, i) => <Cover key={i} book={b} />)}
         </div>
       </section>
 
@@ -114,7 +125,7 @@ export default function Home() {
           <p className="mini-title">Currently reading</p>
           <div className="ledge-wrap">
             <div className="ledge" style={{ minHeight: 0 }}>
-              {DEMO.slice(0, 3).map((b, i) => (
+              {top.slice(0, 3).map((b, i) => (
                 <div key={b.title} className="shelf-book">
                   <Cover book={b} />
                   <div className="progress"><i style={{ width: `${[64, 22, 85][i]}%` }} /></div>
@@ -125,7 +136,7 @@ export default function Home() {
           <p className="mini-title" style={{ marginTop: 26 }}>Finished</p>
           <div className="ledge-wrap">
             <div className="ledge" style={{ minHeight: 0 }}>
-              {MORE.slice(0, 5).map((b) => <div key={b.title} className="shelf-book"><Cover book={b} /></div>)}
+              {(rest.length >= 5 ? rest : all.slice(-5)).slice(0, 5).map((b) => <div key={b.title} className="shelf-book"><Cover book={b} /></div>)}
             </div>
           </div>
         </div>
@@ -162,7 +173,7 @@ export default function Home() {
             <div><div className="big">34</div><p style={{ opacity: 0.75, fontSize: 13 }}>books</p></div>
             <div><div className="big">9,812</div><p style={{ opacity: 0.75, fontSize: 13 }}>pages</p></div>
           </div>
-          <div className="covers">{[...DEMO, ...MORE].slice(0, 10).map((b) => <Cover key={b.title} book={b} />)}</div>
+          <div className="covers">{all.slice(0, 10).map((b) => <Cover key={b.title} book={b} />)}</div>
         </div>
         <div>
           <span className="eyebrow">Year in books</span>

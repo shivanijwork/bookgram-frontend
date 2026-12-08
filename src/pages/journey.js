@@ -7,6 +7,8 @@ import Heatmap from "@/components/journey/Heatmap";
 import { useToast } from "@/components/common/Toast";
 import { useAuth } from "@/context/AuthContext";
 import { booksApi, journeyApi } from "@/lib/api";
+import { downloadYearCard } from "@/lib/storyImage";
+import { FiDownload } from "react-icons/fi";
 
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 
@@ -97,7 +99,7 @@ function Journey() {
           <div className="stat-grid">
             <div className="stat"><b>{(stats.pagesFromBooks || 0).toLocaleString()}</b><span>pages in finished books</span></div>
             <div className="stat"><b>{stats.daysRead}</b><span>days you read</span></div>
-            <div className="stat"><b>{stats.topGenre || "—"}</b><span>top genre</span></div>
+            <div className="stat"><b className="small">{(stats.topGenre || "None yet").split(",")[0]}</b><span>top genre</span></div>
             <div className="stat"><b>{stats.averageRating ?? "—"}</b><span>average rating</span></div>
           </div>
           <div className="bars" style={{ marginTop: 18 }}>
@@ -115,6 +117,10 @@ function Journey() {
           </div>
           {stats.longestBook && <p style={{ marginTop: 14, fontSize: 14, opacity: .85 }}>Longest read: <i>{stats.longestBook.title}</i> ({stats.longestBook.pageCount} pages)</p>}
           <div className="covers">{stats.books.slice(-14).map((b) => <Cover key={b._id} book={b} />)}</div>
+          <button type="button" className="btn btn-butter btn-sm" style={{ marginTop: 22 }}
+            onClick={() => downloadYearCard({ name: user?.name?.split(" ")[0] || "My", year, booksRead: stats.booksRead, pages: stats.pagesFromBooks || 0, bestStreak: streak.longest, longestBook: stats.longestBook, books: stats.books })}>
+            <FiDownload /> Download for story
+          </button>
         </div>
       </div>
       {toastNode}

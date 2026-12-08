@@ -5,6 +5,8 @@ import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import { useToast } from "@/components/common/Toast";
 import { useAuth } from "@/context/AuthContext";
 import { booksApi, profileApi } from "@/lib/api";
+import { REMIND_KEY } from "@/components/common/ReminderBanner";
+import { ThemeToggle } from "@/components/common/AppShell";
 
 // Goodreads export: pull "Title Author" out of each row of the CSV
 function titlesFromGoodreadsCsv(text) {
@@ -34,6 +36,16 @@ function Settings() {
   const [importing, setImporting] = useState(false);
   const [importResult, setImportResult] = useState(null);
   const [toast, toastNode] = useToast();
+  const [remind, setRemind] = useState(false);
+  useEffect(() => { try { setRemind(localStorage.getItem(REMIND_KEY) === "on"); } catch { /* ignore */ } }, []); // eslint-disable-line react-hooks/set-state-in-effect
+
+  const toggleRemind = async () => {
+    const next = !remind;
+    if (next && "Notification" in window && Notification.permission === "default") await Notification.requestPermission();
+    if (next && "Notification" in window && Notification.permission === "denied") toast("Notifications are blocked for this site in your browser settings");
+    localStorage.setItem(REMIND_KEY, next ? "on" : "off");
+    setRemind(next);
+  };
 
   useEffect(() => {
     if (user) setForm({ name: user.name, username: user.username || "", bio: user.bio || "", readingGoal: user.readingGoal || 0, isPublic: user.isPublic });
@@ -93,6 +105,16 @@ function Settings() {
           {user?.isPublic && link && <p style={{ fontSize: 14 }}>Your link: <Link href={`/@${user.username}`} style={{ textDecoration: "underline" }}>{link}</Link></p>}
           <button className="btn btn-dark" type="submit">Save</button>
         </form>
+
+        <div className="card" style={{ display: "grid", gap: 14, alignContent: "start" }}>
+          <h3>Look and reminders</h3>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><span>Dark mode</span><ThemeToggle /></div>
+          <label style={{ display: "flex", gap: 10, alignItems: "center", fontSize: 14, fontWeight: 500 }}>
+            <input type="checkbox" checked={remind} onChange={toggleRemind} style={{ width: 18, height: 18 }} />
+            Remind me at 9 pm if I haven&apos;t read yet
+          </label>
+          <p className="muted" style={{ fontSize: 13 }}>The reminder shows while Bookgram is open in your browser.</p>
+        </div>
 
         <div className="card" style={{ display: "grid", gap: 12 }}>
           <h3>Import your books</h3>

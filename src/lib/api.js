@@ -90,3 +90,10 @@ export const profileApi = {
   update: (values) => apiRequest("/users/me", { method: "PATCH", body: JSON.stringify(values) }),
   public: (username) => apiRequest(`/u/${encodeURIComponent(username)}`),
 };
+
+export const showcaseApi = {
+  get: () => apiRequest("/showcase"),
+};
+
+// cover images routed through our own domain so they can be drawn on a canvas (story image export)
+export const proxiedCover = (url) => (url ? `/api/cover?url=${encodeURIComponent(url)}` : "");

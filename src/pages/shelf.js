@@ -6,9 +6,14 @@ import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import ShelfRow from "@/components/books/ShelfRow";
 import BookStack from "@/components/books/BookStack";
 import SearchSheet from "@/components/books/SearchSheet";
+import BookPeek from "@/components/books/BookPeek";
 import { useToast } from "@/components/common/Toast";
 import { useAuth } from "@/context/AuthContext";
 import { booksApi, journeyApi } from "@/lib/api";
+import { playThump } from "@/lib/sound";
+
+// coloured glassy shelf strips for the genre view
+const STRIPS = ["#eaa98d", "#f3d27a", "#9db8a0", "#8ea4d2", "#d7a6c9", "#c9b48a"];
 
 function Shelf() {
   const router = useRouter();
@@ -17,6 +22,8 @@ function Shelf() {
   const [streak, setStreak] = useState(null);
   const [view, setView] = useState("shelves");
   const [adding, setAdding] = useState(false);
+  const [peek, setPeek] = useState(null);
+  const [freshId, setFreshId] = useState(null);
   const [toast, toastNode] = useToast();
 
   const load = useCallback(async () => {
@@ -36,13 +43,22 @@ function Shelf() {
       tbr: list.filter((b) => b.status === "tbr"),
       read: list.filter((b) => b.status === "read").sort((a, b) => new Date(b.finishedAt || 0) - new Date(a.finishedAt || 0)),
       fav: list.filter((b) => b.favourite),
+      genres: Object.entries(list.reduce((acc, b) => {
+        const g = (b.genre || "Other").split(",")[0].trim();
+        (acc[g] = acc[g] || []).push(b);
+        return acc;
+      }, {})).sort((a, b) => b[1].length - a[1].length),
     };
   }, [books]);
 
-  const open = (book) => router.push(`/books/${book._id}`);
+  const open = (book) => setPeek(book);
   const onAdded = (book, created) => {
     toast(created ? `“${book.title}” is on your shelf` : "Already on your shelf");
-    if (created) setBooks((list) => [book, ...(list || [])]);
+    if (created) {
+      setBooks((list) => [book, ...(list || [])]);
+      setFreshId(book._id);
+      setTimeout(playThump, 520); // when the falling book hits the shelf
+    }
   };
 
   const first = (user?.name || "").split(" ")[0];
@@ -58,6 +74,7 @@ function Shelf() {
           <span className="chip">{books?.length ?? "…"} books</span>
           <div className="toggle" role="tablist">
             <button type="button" className={view === "shelves" ? "on" : ""} onClick={() => setView("shelves")}>Shelves</button>
+            <button type="button" className={view === "genres" ? "on" : ""} onClick={() => setView("genres")}>Genres</button>
             <button type="button" className={view === "stack" ? "on" : ""} onClick={() => setView("stack")}>Stack</button>
           </div>
         </div>
@@ -71,17 +88,22 @@ function Shelf() {
         </div>
       ) : view === "stack" ? (
         <BookStack books={books} onOpen={open} />
+      ) : view === "genres" ? (
+        groups.genres.map(([genre, list], i) => (
+          <ShelfRow key={genre} title={genre} books={list} onOpen={open} freshId={freshId} strip={STRIPS[i % STRIPS.length]} />
+        ))
       ) : (
         <>
-          <ShelfRow title="Currently reading" books={groups.reading} showProgress onOpen={open} emptyText="Nothing open right now. Pick one from Want to read." />
-          <ShelfRow title="Want to read" books={groups.tbr} onOpen={open} emptyText="Your TBR is empty (impressive)." />
-          <ShelfRow title="Finished" books={groups.read} onOpen={open} emptyText="Finished books land here." />
+          <ShelfRow title="Currently reading" books={groups.reading} showProgress onOpen={open} freshId={freshId} emptyText="Nothing open right now. Pick one from Want to read." />
+          <ShelfRow title="Want to read" books={groups.tbr} onOpen={open} freshId={freshId} emptyText="Your TBR is empty (impressive)." />
+          <ShelfRow title="Finished" books={groups.read} onOpen={open} freshId={freshId} emptyText="Finished books land here." />
           {groups.fav.length > 0 && <ShelfRow title="Favourites" books={groups.fav} onOpen={open} />}
         </>
       )}
 
       <button className="btn btn-dark fab" type="button" onClick={() => setAdding(true)}><FiPlus /> Add books</button>
       {sheetOpen && <SearchSheet onClose={() => { setAdding(false); if (router.query.add) router.replace("/shelf", undefined, { shallow: true }); }} onAdded={onAdded} />}
+      {peek && <BookPeek book={peek} onClose={() => setPeek(null)} onOpenPage={() => router.push(`/books/${peek._id}`)} />}
       {toastNode}
     </>
   );
