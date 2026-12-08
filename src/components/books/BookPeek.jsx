@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { FiArrowRight, FiX } from "react-icons/fi";
 import Cover from "./Cover";
+import Note from "@/components/common/Note";
 
 const LABEL = { tbr: "Want to read", reading: "Reading now", read: "Finished" };
 
@@ -33,6 +34,7 @@ export default function BookPeek({ book, onClose, onOpenPage }) {
               <p className="muted" style={{ fontSize: 13, marginTop: 6 }}>{pct}% read</p>
             </div>
           )}
+          <Note seed={(book.title || "").length} style={{ marginTop: 14 }} />
           {onOpenPage && <button className="btn btn-dark" type="button" style={{ marginTop: 18 }} onClick={onOpenPage}>Open book <FiArrowRight /></button>}
         </div>
       </div>

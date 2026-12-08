@@ -5,6 +5,7 @@ import Cover from "@/components/books/Cover";
 import Week from "@/components/journey/Week";
 import Heatmap from "@/components/journey/Heatmap";
 import Quote from "@/components/common/Quote";
+import Note from "@/components/common/Note";
 import { useToast } from "@/components/common/Toast";
 import { useAuth } from "@/context/AuthContext";
 import { booksApi, journeyApi } from "@/lib/api";
@@ -63,6 +64,7 @@ function Journey() {
             <p style={{ fontWeight: 600 }}>{streak.readToday ? "You read today. Streak safe." : streak.current ? `Read a little today to keep your ${streak.current}-day streak` : "Read a few pages today to start a streak"}</p>
             <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>Longest: {streak.longest} days · {streak.totalDays} reading days in total</p>
             <Week week={streak.week} />
+            <Note seed={6} style={{ marginTop: 14 }} />
           </div>
         </div>
 
@@ -83,12 +85,14 @@ function Journey() {
             {[10, 20, 50].map((n) => <button key={n} type="button" className="btn btn-ghost btn-sm" onClick={() => setLog((l) => ({ ...l, pages: String(n) }))}>+{n}</button>)}
           </div>
           <button className="btn btn-dark" type="submit" style={{ width: "100%", marginTop: 14 }}><PiFireFill /> Log it</button>
+          <Note seed={16} align="center" style={{ marginTop: 12 }} />
         </form>
       </div>
 
       <div className="card" style={{ marginTop: 18 }}>
         <h3>Your year in reading days</h3>
         <Heatmap days={streak.heatmap} />
+        <Note seed={7} align="right" style={{ marginTop: 12 }} />
       </div>
 
       <div className="cards">

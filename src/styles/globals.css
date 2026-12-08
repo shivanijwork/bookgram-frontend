@@ -433,3 +433,12 @@ blockquote { margin: 0; }
 .footer-quote small { margin-left: 8px; font-family: var(--sans); font-style: normal; font-size: 12px; color: var(--muted); }
 .auth-quote { border-top: 1px solid var(--line); padding-top: 14px; font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--muted); text-align: center; }
 .auth-quote small { display: block; font-family: var(--sans); font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
+
+/* handwritten margin notes */
+.note { font-family: "Caveat", cursive; font-size: 21px; font-weight: 600; line-height: 1.25; color: #8a7f6c; max-width: 420px; margin: 0; }
+.note span { font-size: 15px; opacity: .8; white-space: nowrap; }
+.note-tilt { transform: rotate(-1.2deg); }
+.note-right { margin-left: auto; text-align: right; }
+.note-center { margin-left: auto; margin-right: auto; text-align: center; }
+.note-light { color: #c9cfe0; }
+:root[data-theme="dark"] .note { color: #b6ae9c; }

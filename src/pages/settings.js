@@ -8,6 +8,7 @@ import { booksApi, profileApi } from "@/lib/api";
 import { REMIND_KEY } from "@/components/common/ReminderBanner";
 import { ThemeToggle } from "@/components/common/AppShell";
 import Quote from "@/components/common/Quote";
+import Note from "@/components/common/Note";
 
 // Goodreads export: pull "Title Author" out of each row of the CSV
 function titlesFromGoodreadsCsv(text) {
@@ -120,6 +121,7 @@ function Settings() {
 
         <div className="card" style={{ display: "grid", gap: 12 }}>
           <h3>Import your books</h3>
+          <Note seed={8} />
           <p className="muted" style={{ fontSize: 14, lineHeight: 1.5 }}>
             Paste book names (one per line), for example from your Kindle library at read.amazon.com, or upload a Goodreads export (My Books → Import and export → Export library).
           </p>

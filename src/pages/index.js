@@ -9,6 +9,7 @@ import BookStack from "@/components/books/BookStack";
 import Cover from "@/components/books/Cover";
 import { showcaseApi } from "@/lib/api";
 import Quote from "@/components/common/Quote";
+import Note from "@/components/common/Note";
 
 // demo books for the landing page (drawn the same way the app draws real ones)
 const DEMO = [
@@ -75,6 +76,7 @@ export default function Home() {
             <Link href="/login" className="btn btn-ghost btn-lg">I have an account</Link>
           </div>
           <p className="small-print">Free. No photos to take. Works on your phone.</p>
+          <Note seed={15} style={{ marginTop: 22 }} />
         </div>
         <div className="home-hero__art">
           <div className="ribbon" />
@@ -100,18 +102,21 @@ export default function Home() {
             <FiSearch className="step-icon" />
             <h3>Search it</h3>
             <p>Type a title or an author. The cover, page count and details come in on their own.</p>
+            <Note seed={17} style={{ marginTop: 14 }} />
           </article>
           <article className="step" style={{ background: "var(--peach-soft)" }}>
             <b>02</b>
             <FiBookOpen className="step-icon" />
             <h3>Shelve it</h3>
             <p>Reading now, want to read, or finished. Every book gets its own spine, coloured from its cover.</p>
+            <Note seed={18} style={{ marginTop: 14 }} />
           </article>
           <article className="step" style={{ background: "var(--butter-soft)" }}>
             <b>03</b>
             <PiFireFill className="step-icon" />
             <h3>Keep the streak</h3>
             <p>Log the pages you read each day. Watch the streak grow and the year fill up.</p>
+            <Note seed={19} style={{ marginTop: 14 }} />
           </article>
         </div>
       </section>
@@ -126,6 +131,7 @@ export default function Home() {
         <div>
           <span className="eyebrow">Your shelf</span>
           <h2>Every book you love,<br />finally in one place.</h2>
+          <Note seed={20} style={{ marginTop: 6, marginBottom: 6 }} />
           <p className="lead">Currently reading, next up, finished, favourites. Tap a book to rate it, save the lines you loved and see how far you&apos;ve got.</p>
         </div>
         <div className="mini-shelf card">
@@ -156,6 +162,7 @@ export default function Home() {
             <span className="eyebrow" style={{ color: "var(--butter)" }}>Reading streaks</span>
             <h2>A little every day<br />adds up to a <em>lot</em> of books.</h2>
             <p className="lead" style={{ color: "#c9cfe0" }}>Log your pages in one tap. Keep the streak alive, and look back at a whole year of reading days.</p>
+            <Note seed={21} style={{ marginTop: 18, color: "#c9cfe0" }} />
           </div>
           <div className="streak-demo">
             <div className="streak-demo__top">
@@ -188,6 +195,7 @@ export default function Home() {
           <p className="lead">Your books read, pages turned, favourite genre and longest read, in one card that looks good on your story.</p>
           <div className="share-link"><FiLink /> bookgram.app/<b>@yourname</b></div>
           <p className="small-print" style={{ marginTop: 10 }}>Your shelf stays private until you choose to share it.</p>
+          <Note seed={22} style={{ marginTop: 20 }} />
         </div>
       </section>
 
@@ -195,6 +203,7 @@ export default function Home() {
       <section className="home-final">
         <h2>Your books deserve<br />a <em>shelf.</em></h2>
         <Link href="/signup" className="btn btn-butter btn-lg">Start my shelf <FiArrowRight /></Link>
+        <Note seed={23} align="center" style={{ marginTop: 26 }} />
       </section>
 
       <footer className="home-footer">

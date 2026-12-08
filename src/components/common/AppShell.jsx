@@ -4,12 +4,16 @@ import { useEffect, useState } from "react";
 import { FiBookOpen, FiActivity, FiUser, FiMoon, FiSun } from "react-icons/fi";
 import { getTheme, setTheme } from "@/lib/theme";
 import ReminderBanner from "./ReminderBanner";
+import Note from "./Note";
 
 const LINKS = [
   { href: "/shelf", label: "Shelf", icon: FiBookOpen },
   { href: "/journey", label: "Journey", icon: FiActivity },
   { href: "/settings", label: "Profile", icon: FiUser },
 ];
+
+// a different closing note on each page
+const pathnameSeed = (p) => [...p].reduce((h, c) => h + c.charCodeAt(0), 0);
 
 export function ThemeToggle() {
   const [theme, set] = useState("light");
@@ -46,7 +50,7 @@ export default function AppShell({ children }) {
           <ThemeToggle />
         </div>
       </header>
-      <main className="page"><ReminderBanner />{children}</main>
+      <main className="page"><ReminderBanner />{children}<Note seed={pathnameSeed(pathname)} align="center" style={{ marginTop: 48 }} /></main>
       <nav className="tabbar">
         {LINKS.map(({ href, label, icon: Icon }) => (
           <Link key={href} href={href} className={active(href) ? "active" : ""}><Icon />{label}</Link>

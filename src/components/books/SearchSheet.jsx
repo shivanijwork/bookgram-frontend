@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FiSearch, FiX, FiCheck } from "react-icons/fi";
 import { booksApi, searchApi } from "@/lib/api";
 import Cover from "./Cover";
+import Note from "@/components/common/Note";
 
 const STATUSES = [
   { id: "reading", label: "Reading now" },
@@ -98,6 +99,7 @@ export default function SearchSheet({ onClose, onAdded }) {
               {loading && <div className="spinner" style={{ width: 18, height: 18, borderWidth: 2 }} />}
             </label>
             {error && <p className="muted" style={{ marginTop: 14, fontSize: 14 }}>{error}</p>}
+            {!q && <Note seed={3} style={{ marginTop: 18 }} />}
             <div className="results">
               {loading && !results.length && Array.from({ length: 6 }, (_, i) => <div key={i} className="cover skeleton" />)}
               {results.map((r) => (

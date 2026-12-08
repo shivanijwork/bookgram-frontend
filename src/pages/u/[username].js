@@ -8,6 +8,7 @@ import BookStack from "@/components/books/BookStack";
 import BookPeek from "@/components/books/BookPeek";
 import ShelfRow from "@/components/books/ShelfRow";
 import Week from "@/components/journey/Week";
+import Note from "@/components/common/Note";
 import Bookcase from "@/components/books/Bookcase";
 import { useQuote } from "@/lib/quotes";
 import { profileApi } from "@/lib/api";
@@ -52,7 +53,7 @@ export default function PublicShelf() {
             </div>
           </div>
         </div>
-        <div className="card" style={{ marginBottom: 26, maxWidth: 520 }}><p style={{ fontWeight: 600 }}>This week</p><Week week={streak.week} /></div>
+        <div className="card" style={{ marginBottom: 26, maxWidth: 520 }}><p style={{ fontWeight: 600 }}>This week</p><Week week={streak.week} /><Note seed={9} style={{ marginTop: 12 }} /></div>
         {view === "bookcase" ? <Bookcase books={books} quote={quote} onOpen={setPeek} /> : view === "stack" ? <BookStack books={books} onOpen={setPeek} /> : (
           <>
             <ShelfRow title="Currently reading" books={by("reading")} showProgress onOpen={setPeek} emptyText="Nothing right now." />

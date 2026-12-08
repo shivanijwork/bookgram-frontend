@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Cover from "./Cover";
 import EmptyShelf from "./EmptyShelf";
+import Note from "@/components/common/Note";
 
 // One shelf: covers standing on a cream ledge, with reading progress for books in progress.
-export default function ShelfRow({ title, books, emptyText, showProgress = false, onOpen, href, freshId, strip }) {
+export default function ShelfRow({ title, books, emptyText, showProgress = false, onOpen, href, freshId, strip, note }) {
   return (
     <section className="shelf-section">
       <header>
@@ -24,6 +25,7 @@ export default function ShelfRow({ title, books, emptyText, showProgress = false
           })}
         </div>
       </div>
+      {note !== undefined && <Note seed={note} align={note % 2 ? "right" : "left"} style={{ marginTop: 10 }} />}
     </section>
   );
 }

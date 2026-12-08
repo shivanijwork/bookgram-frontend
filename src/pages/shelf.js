@@ -10,6 +10,7 @@ import BookPeek from "@/components/books/BookPeek";
 import Bookcase from "@/components/books/Bookcase";
 import { useQuote } from "@/lib/quotes";
 import Quote from "@/components/common/Quote";
+import Note from "@/components/common/Note";
 import { useToast } from "@/components/common/Toast";
 import { useAuth } from "@/context/AuthContext";
 import { booksApi, journeyApi } from "@/lib/api";
@@ -72,6 +73,7 @@ function Shelf() {
         <div>
           <p className="muted" style={{ marginBottom: 8 }}>Hi {first}</p>
           <h1>Your <em>shelf</em></h1>
+          <Note seed={1} style={{ marginTop: 10 }} />
         </div>
         <div className="shelf-tools">
           {streak && <span className="chip chip-flame"><PiFireFill /> {streak.current} day{streak.current === 1 ? "" : "s"}</span>}
@@ -93,7 +95,10 @@ function Shelf() {
           <button className="btn btn-dark" type="button" onClick={() => setAdding(true)}><FiPlus /> Add your first book</button>
         </div>
       ) : view === "bookcase" ? (
-        <Bookcase books={books} quote={quote} onOpen={open} />
+        <>
+          <Bookcase books={books} quote={quote} onOpen={open} />
+          <Note seed={2} align="right" style={{ marginTop: 14 }} />
+        </>
       ) : view === "stack" ? (
         <BookStack books={books} onOpen={open} />
       ) : view === "genres" ? (
@@ -103,9 +108,9 @@ function Shelf() {
       ) : (
         <>
           <Quote offset={3} />
-          <ShelfRow title="Currently reading" books={groups.reading} showProgress onOpen={open} freshId={freshId} emptyText="Nothing open right now. Pick one from Want to read." />
-          <ShelfRow title="Want to read" books={groups.tbr} onOpen={open} freshId={freshId} emptyText="Your TBR is empty (impressive)." />
-          <ShelfRow title="Finished" books={groups.read} onOpen={open} freshId={freshId} emptyText="Finished books land here." />
+          <ShelfRow title="Currently reading" books={groups.reading} showProgress onOpen={open} freshId={freshId} note={10} emptyText="Nothing open right now. Pick one from Want to read." />
+          <ShelfRow title="Want to read" books={groups.tbr} onOpen={open} freshId={freshId} note={11} emptyText="Your TBR is empty (impressive)." />
+          <ShelfRow title="Finished" books={groups.read} onOpen={open} freshId={freshId} note={12} emptyText="Finished books land here." />
           {groups.fav.length > 0 && <ShelfRow title="Favourites" books={groups.fav} onOpen={open} />}
         </>
       )}

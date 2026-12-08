@@ -5,6 +5,7 @@ import { FiArrowLeft, FiHeart, FiStar, FiTrash2, FiX } from "react-icons/fi";
 import { PiFireFill } from "react-icons/pi";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import Cover from "@/components/books/Cover";
+import Note from "@/components/common/Note";
 import { useToast } from "@/components/common/Toast";
 import { booksApi, journeyApi } from "@/lib/api";
 
@@ -129,6 +130,7 @@ function BookPage() {
 
         <div className="card">
           <h3>Favourite lines</h3>
+          {!book.quotes?.length && <Note seed={4} style={{ marginBottom: 12 }} />}
           {book.quotes?.map((q) => (
             <div key={q._id} className="quote">{q.text}{q.page ? <small>page {q.page}</small> : null}
               <button type="button" onClick={async () => setBook((await booksApi.removeQuote(book._id, q._id)).data.book)} aria-label="Remove quote"><FiX /></button>
@@ -145,6 +147,7 @@ function BookPage() {
 
         <div className="card">
           <h3>Notes</h3>
+          <Note seed={5} style={{ marginBottom: 10 }} />
           <label className="field"><span className="sr-only">Notes</span>
             <textarea rows={5} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== (book.notes || "") && save({ notes }, "Notes saved")} placeholder="Thoughts, who recommended it, how it made you feel…" />
           </label>
