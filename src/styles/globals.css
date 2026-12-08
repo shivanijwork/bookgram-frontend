@@ -442,3 +442,14 @@ blockquote { margin: 0; }
 .note-center { margin-left: auto; margin-right: auto; text-align: center; }
 .note-light { color: #c9cfe0; }
 :root[data-theme="dark"] .note { color: #b6ae9c; }
+
+/* shelf filters: one tap to narrow the bookcase */
+.filters { display: grid; gap: 10px; margin-bottom: 18px; }
+.filter-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.filter-chips::-webkit-scrollbar { display: none; }
+.filter-chips button { flex: 0 0 auto; border: 0; border-radius: 999px; padding: 8px 15px; font-size: 14px; font-weight: 600; background: var(--paper);
+  color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line); transition: background .15s, color .15s; }
+.filter-chips button:hover { color: var(--ink); }
+.filter-chips button.on { background: var(--ink); color: var(--cream); box-shadow: none; }
+.filter-chips button span { margin-left: 4px; font-weight: 500; opacity: .6; }
+.filter-genres button { font-size: 13px; padding: 6px 13px; }
