@@ -379,3 +379,18 @@ p { margin: 0; }
 :root[data-theme="dark"] .bars i { background: var(--butter); }
 .stat b { overflow-wrap: anywhere; }
 .stat b.small { font-size: 20px; line-height: 1.2; padding: 6px 0 4px; }
+
+/* hero: real covers fanned like cards on top of the spine stack */
+.cover-fan { position: relative; height: clamp(190px, 30vw, 330px); margin-bottom: -26px; z-index: 2; }
+.cover-fan .cover { position: absolute; bottom: 0; left: 50%; width: clamp(92px, 22vw, 172px); transform-origin: 50% 120%;
+  box-shadow: 0 2px 2px rgba(0,0,0,.2), 0 22px 40px rgba(0,0,0,.45); animation: fan-in .9s cubic-bezier(.2,.8,.3,1.1) both; }
+.cover-fan .fan-0 { --r: -18deg; --x: -128%; animation-delay: .05s; }
+.cover-fan .fan-1 { --r: -9deg; --x: -90%; animation-delay: .12s; }
+.cover-fan .fan-2 { --r: 0deg; --x: -50%; z-index: 3; animation-delay: .19s; }
+.cover-fan .fan-3 { --r: 9deg; --x: -10%; animation-delay: .26s; }
+.cover-fan .fan-4 { --r: 18deg; --x: 28%; animation-delay: .33s; }
+.cover-fan .cover { transform: translateX(var(--x)) rotate(var(--r)); }
+.cover-fan .fan-2 { transform: translateX(-50%) translateY(-18px); }
+.cover-fan .cover:hover { transform: translateX(var(--x)) rotate(var(--r)) translateY(-14px); transition: transform .25s; }
+@keyframes fan-in { from { transform: translateX(-50%) translateY(60px) rotate(0); opacity: 0; } }
+.home-hero__art { padding-top: 120px; }

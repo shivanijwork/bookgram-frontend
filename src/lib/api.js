@@ -92,7 +92,7 @@ export const profileApi = {
 };
 
 export const showcaseApi = {
-  get: () => apiRequest("/showcase"),
+  get: () => apiRequest("/showcase?v=2"), // bump v when the showcase list changes (responses are cached for an hour)
 };
 
 // cover images routed through our own domain so they can be drawn on a canvas (story image export)

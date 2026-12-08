@@ -46,7 +46,8 @@ export default function Home() {
     showcaseApi.get().then((r) => { if (alive && r.data.books.length >= 6) setReal(r.data.books); }).catch(() => {});
     return () => { alive = false; };
   }, []);
-  const top = real ? real.slice(0, 7) : DEMO;
+  // stable ids per slot, so swapping the drawn books for real ones doesn't restart the animations
+  const top = (real ? real.slice(0, 7) : DEMO).map((b, i) => ({ ...b, _id: `slot-${i}` }));
   const rest = real ? real.slice(7) : MORE;
   const all = [...top, ...rest];
 
@@ -77,7 +78,13 @@ export default function Home() {
         <div className="home-hero__art">
           <div className="ribbon" />
           <p className="label">On my<br />shelf now</p>
-          <BookStack books={top} />
+          {/* real covers fanned out, with the drawn spines stacked beneath */}
+          <div className="cover-fan">
+            {top.slice(0, 5).map((b, i) => (
+              <Cover key={b._id} book={b} className={`fan-${i}`} />
+            ))}
+          </div>
+          <BookStack books={top.slice(5).concat(top.slice(0, 2)).map((b, i) => ({ ...b, _id: `stack-${i}` }))} compact />
         </div>
       </section>
 
