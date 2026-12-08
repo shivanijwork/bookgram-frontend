@@ -86,7 +86,7 @@ function BookPage() {
             {book.pageCount && <span className="chip">{book.pageCount} pages</span>}
             {book.publishedYear && <span className="chip">{book.publishedYear}</span>}
           </div>
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 18, alignItems: "center" }}>
+          <div className="book-actions">
             <div className="seg">
               {STATUS.map(([id, label]) => (
                 <button key={id} type="button" className={book.status === id ? "on" : ""} onClick={() => save({ status: id }, id === "read" ? "Finished. Well read." : "Moved")}>{label}</button>

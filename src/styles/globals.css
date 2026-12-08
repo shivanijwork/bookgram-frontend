@@ -453,3 +453,41 @@ blockquote { margin: 0; }
 .filter-chips button.on { background: var(--ink); color: var(--cream); box-shadow: none; }
 .filter-chips button span { margin-left: 4px; font-weight: 500; opacity: .6; }
 .filter-genres button { font-size: 13px; padding: 6px 13px; }
+
+/* ---------- responsive fixes ---------- */
+.book-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; align-items: center; }
+.seg button { white-space: nowrap; }
+/* grid and flex children may shrink below their content (stops wide demos pushing the page sideways) */
+.home-hero > *, .home-split > *, .home-band__inner > *, .cards > *, .peek > *, .book-hero > * { min-width: 0; }
+.streak-demo, .card { overflow: hidden; }
+.year-card .big { font-size: clamp(48px, 12vw, 72px); }
+
+@media (max-width: 720px) {
+  .page { padding-bottom: 190px; } /* room above the floating Add button and the tab bar */
+  .book-actions { justify-content: center; }
+  .seg button { padding: 8px 11px; font-size: 13px; }
+  .flame-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .flame-card .note { margin-left: auto; margin-right: auto; }
+  .shelf-head h1 { font-size: 40px; }
+  .shelf-tools { width: 100%; }
+  .bookcase { padding: 10px 10px 4px; border-radius: 18px; }
+  .bookcase-credit { right: 14px; bottom: 12px; font-size: 10px; padding: 4px 8px; }
+  .streak-demo { padding: 20px 16px; }
+  .streak-demo__num { font-size: 56px; }
+  .home h2 { font-size: 34px; }
+  .home-hero h1 { font-size: 46px; }
+  .home-hero__art { min-height: 420px; border-radius: 28px; padding: 90px 18px 28px; }
+  .home-hero__art .label { top: 26px; right: 22px; font-size: 20px; }
+  .step { min-height: 0; padding-top: 80px; }
+  .home-footer { flex-direction: column; align-items: flex-start; }
+  .peek { padding: 22px 18px; }
+  .sheet { max-height: 92dvh; }
+  .results { grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+  .toast { bottom: 170px; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
+}
+@media (max-width: 380px) {
+  .seg button { padding: 8px 9px; font-size: 12px; }
+  .toggle button { padding: 7px 11px; }
+}
+/* no closing note floating in the middle while a page is still loading */
+.page:has(.spinner) > .note { display: none; }

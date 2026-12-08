@@ -128,7 +128,7 @@ function Settings() {
           <label className="field"><span className="sr-only">Book names</span><textarea rows={6} value={importText} onChange={(e) => setImportText(e.target.value)} placeholder={"Atomic Habits\nThe Alchemist\nIt Ends With Us"} /></label>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
             <label className="btn btn-ghost btn-sm">Upload Goodreads CSV<input type="file" accept=".csv,text/csv" onChange={onCsv} hidden /></label>
-            <label className="field" style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>Add as
+            <label className="field" style={{ flexDirection: "row", alignItems: "center", gap: 8, whiteSpace: "nowrap" }}>Add as
               <select value={importStatus} onChange={(e) => setImportStatus(e.target.value)}><option value="read">Finished</option><option value="tbr">Want to read</option><option value="reading">Reading</option></select>
             </label>
           </div>

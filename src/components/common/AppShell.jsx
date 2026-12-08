@@ -13,7 +13,7 @@ const LINKS = [
 ];
 
 // a different closing note on each page
-const pathnameSeed = (p) => [...p].reduce((h, c) => h + c.charCodeAt(0), 0);
+const pathnameSeed = (p) => [...p].reduce((h, c) => h + c.charCodeAt(0), 0) + 40; // +40 keeps it clear of the notes placed in the pages
 
 export function ThemeToggle() {
   const [theme, set] = useState("light");
