@@ -64,6 +64,9 @@ function Shelf() {
   const onAdded = (book, created) => {
     toast(created ? `“${book.title}” is on your shelf` : "Already on your shelf");
     if (created) {
+      // close the search so you can watch the book land on the shelf
+      setAdding(false);
+      if (router.query.add) router.replace("/shelf", undefined, { shallow: true });
       setBooks((list) => [book, ...(list || [])]);
       setFreshId(book._id);
       setTimeout(playThump, 520); // when the falling book hits the shelf

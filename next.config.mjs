@@ -8,6 +8,7 @@ const backendUrl = configuredBackendUrl
 
 const nextConfig = {
   reactStrictMode: true,
+  devIndicators: false, // no Next.js badge in the corner (it shows up in screen recordings)
   async rewrites() {
     return [
       // pretty public profile links: /@shivani
